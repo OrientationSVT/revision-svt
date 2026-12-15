@@ -91,6 +91,18 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 .fig .al{font-size:12px;font-weight:700}
 .fig .chi{fill:none;stroke:var(--warn);stroke-width:2.5}
 .fig .dashl{stroke-dasharray:5 4}
+.fig .hostc{fill:var(--pri-soft);stroke:var(--ink);stroke-width:1.4}
+.fig .nuc{fill:#f6d3d3;stroke:#b33a3a;stroke-width:1.4}
+.fig .cy{fill:#b7e1b5;stroke:#2e7d32;stroke-width:1.4}
+.fig .memb{fill:none;stroke:#7a5a1e;stroke-width:2.2}
+.fig .thy{stroke:#2e7d32;stroke-width:2}
+.fig .dna{fill:none;stroke:#3b6fd8;stroke-width:2}
+.fig .dnaG{fill:none;stroke:#1b5e20;stroke-width:2}
+.fig .dnaR{fill:none;stroke:#e04848;stroke-width:3}
+.fig .bac{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.fig .dead{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
+.fig .phage{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.fig .pont{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
 .fig .cov rect{fill:var(--pri)} .fig .cov text{fill:var(--pri-ink);font-weight:800}
 .fz{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none} .fz .fl{visibility:hidden} .fz.on .fl{visibility:visible} .fz.on .cov{display:none}
 .fig .let circle{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2} .fig .let text{fill:var(--warn);font-weight:800}
@@ -712,6 +724,254 @@ CHAPITRES.push({
     { id: "G2-c13", t: "Schéma", fig: "G2-f01", q: "Légende la méiose d'une cellule (L//r).", a: "Métaphase I, anaphase I, anaphase II, gamètes : 1/4 chacun, la moitié avec L.", src: "Schéma original d'après votre diapo 16" },
     { id: "G2-c14", t: "Schéma", fig: "G2-f02", q: "Légende le brassage interchromosomique.", a: "Deux dispositions équiprobables en métaphase I : 2 types parentaux et 2 types recombinés, 25 % chacun.", src: "Schéma original d'après vos diapos 62 à 64" },
     { id: "G2-c15", t: "Schéma", fig: "G2-f03", q: "Légende le brassage intrachromosomique.", a: "Crossing-over en prophase I au niveau d'un chiasma : gamètes parentaux et gamètes recombinés.", src: "Schéma original d'après votre diapo 87" }
+  ]
+});
+
+CHAPITRES.push({
+  id: "G3",
+  court: "Ch. 3 · Complexification des génomes",
+  titre: "Génétique et évolution · Chapitre 3 : La complexification des génomes : transferts horizontaux et endosymbioses",
+  /* Schémas : figures dessinées (SVG), schémas à dessiner */
+  figs: {
+    "G3-f01": { titre: "Endosymbiose à l'origine des chloroplastes", vb: "0 0 400 548",
+      labels: {1:"Cyanobactérie", 2:"Phagocytose", 3:"Double membrane", 4:"Transfert de gènes vers le noyau", 5:"Chloroplaste", 6:"Noyau"},
+      draw: (L,A,H)=>{
+        const dna=(x,y,c)=>`<path class="${c||"dna"}" d="M${x-12},${y} q4,-8 8,0 t8,0 t8,0"/>`;
+        const nuc=(x,y)=>`<circle class="nuc" cx="${x}" cy="${y}" r="26"/>`+dna(x,y);
+        const cyano=(x,y)=>`<ellipse class="cy" cx="${x}" cy="${y}" rx="38" ry="20"/>`+dna(x,y,"dnaG");
+        let s=`<ellipse class="hostc" cx="130" cy="80" rx="100" ry="58"/>`+nuc(100,86)+cyano(322,80);
+        s+=H.t(130,160,"Cellule eucaryote non photosynthétique");
+        s+=A([200,170],[200,198],0);
+        s+=`<ellipse class="hostc" cx="200" cy="262" rx="122" ry="58"/>`+nuc(140,262)+`<ellipse class="memb" cx="258" cy="262" rx="48" ry="29"/>`+cyano(258,262);
+        s+=`<line class="ln" x1="300" y1="330" x2="284" y2="288"/>`;
+        s+=A([200,322],[200,352],0);
+        s+=`<ellipse class="hostc" cx="200" cy="446" rx="122" ry="58"/>`+nuc(140,446);
+        s+=`<ellipse class="memb" cx="262" cy="446" rx="46" ry="27"/><ellipse class="cy" cx="262" cy="446" rx="38" ry="20"/>`;
+        s+=`<line class="thy" x1="238" y1="436" x2="286" y2="436"/><line class="thy" x1="238" y1="457" x2="286" y2="457"/>`+`<path class="dnaG" d="M254,447 q4,-6 8,0 t8,0"/>`+`<path class="dnaR" d="M128,458 q4,-6 8,0 t8,0 t8,0"/>`;
+        s+=`<path class="dnaR" d="M232,430 Q200,402 168,430" marker-end="url(#ah)"/>`;
+        s+=H.t(150,532,"Cellule eucaryote photosynthétique")+`<line class="ln" x1="336" y1="514" x2="292" y2="470"/>`+`<line class="ln" x1="54" y1="30" x2="86" y2="64"/>`;
+        s+=L(6,12,26,"start")+L(1,322,124)+L(2,210,188,"start")+L(3,300,344)+L(4,200,380)+L(5,392,532,"end");
+        return s;
+      } },
+    "G3-f02": { titre: "Les trois modes de transfert horizontal chez les bactéries", vb: "0 0 400 548",
+      labels: {1:"Transformation", 2:"Transduction", 3:"Conjugaison", 4:"Fragment d'ADN", 5:"Virus (bactériophage)", 6:"Plasmide"},
+      draw: (L,A,H)=>{
+        const bact=(x,y,cls)=>`<ellipse class="${cls||"bac"}" cx="${x}" cy="${y}" rx="62" ry="32"/>`;
+        const chrom=(x,y)=>`<ellipse class="dna" cx="${x}" cy="${y}" rx="30" ry="14"/>`;
+        const gene=(x,y)=>`<path class="dnaR" d="M${x-10},${y} q5,-7 10,0 t10,0"/>`;
+        let s="";
+        /* transformation */
+        s+=bact(78,80,"dead")+`<path class="dna" d="M48,70 q6,-8 12,0"/><path class="dna" d="M70,92 q6,-8 12,0"/><path class="dna" d="M92,72 q6,-8 12,0"/>`+gene(78,80);
+        s+=H.t(78,30,"Bactérie morte")+gene(196,80)+A([150,80],[176,80],0)+A([220,80],[244,80],0);
+        s+=bact(318,80)+chrom(318,80)+gene(318,66)+H.t(318,30,"Bactérie receveuse");
+        /* transduction */
+        s+=bact(78,262)+chrom(78,262)+gene(78,276)+H.t(78,212,"Bactérie infectée");
+        s+=`<polygon class="phage" points="196,226 210,234 210,250 196,258 182,250 182,234"/><line class="ln" x1="196" y1="258" x2="196" y2="280"/><line class="ln" x1="186" y1="282" x2="206" y2="282"/>`+gene(196,242);
+        s+=A([142,262],[176,262],0)+A([216,262],[250,262],0);
+        s+=bact(318,262)+chrom(318,262)+gene(318,248)+H.t(318,212,"Bactérie receveuse");
+        /* conjugaison */
+        s+=`<rect class="pont" x="138" y="434" width="124" height="14" rx="6"/>`;
+        s+=bact(78,442)+chrom(70,442)+`<circle class="dnaR" cx="112" cy="442" r="9"/>`+H.t(78,392,"Bactérie donneuse");
+        s+=bact(322,442)+chrom(330,442)+`<circle class="dnaR" cx="288" cy="442" r="9"/>`+H.t(322,392,"Bactérie receveuse");
+        s+=A([150,424],[250,424],0);
+        s+=L(1,200,150)+L(4,196,112)+L(2,200,340)+L(5,196,308)+L(3,200,512)+L(6,200,474);
+        s+=H.t(200,540,"En rouge : le gène transféré");
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "G3-s01", fig: "G3-f01", titre: "Endosymbiose et origine des chloroplastes",
+      consigne: "Schématise le mécanisme d'endosymbiose à l'origine des chloroplastes. Ton schéma doit expliquer la présence de deux membranes autour du chloroplaste et l'évolution de son génome.",
+      criteres: ["Une cellule eucaryote avec un noyau, et une cyanobactérie avec son ADN", "Phagocytose de la cyanobactérie par la cellule hôte", "Deux membranes autour de la cyanobactérie intégrée", "Transfert de gènes de la cyanobactérie vers le noyau de l'hôte", "Une cellule eucaryote photosynthétique avec un chloroplaste", "Un titre et des légendes"],
+      src: "Cours, diapos 5 à 9", verif: "Schéma original d'après votre diapo 9 : à valider." },
+    { id: "G3-s02", fig: "G3-f02", titre: "Les trois modes de transfert horizontal",
+      consigne: "Schématise les trois modes de transfert horizontal de gènes chez les bactéries : transformation, transduction et conjugaison.",
+      criteres: ["Transformation : une bactérie receveuse intègre un fragment d'ADN libéré par une bactérie morte", "Transduction : un virus (bactériophage) transporte un fragment d'ADN d'une bactérie à une autre", "Conjugaison : un plasmide passe d'une bactérie donneuse à une receveuse par contact", "Le gène transféré est repérable (couleur)", "Un titre et des légendes"],
+      src: "Cours, diapos 19, 24 et 25 · BO", verif: "Schéma original : à valider." }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "G3-q01", n: 1, q: "Que possèdent les cellules eucaryotes, mais pas les cellules procaryotes ?",
+      bonne: "Des organites, comme le noyau et les mitochondries", faux: ["Une membrane plasmique faite de lipides et de protéines", "De l'ADN, support de l'information génétique", "Du cytoplasme"],
+      expl: "Seules les cellules eucaryotes possèdent des organites : des compartiments délimités par une membrane, comme le noyau, les mitochondries ou les chloroplastes. Membrane plasmique, cytoplasme et ADN sont communs à toutes les cellules.",
+      notion: "Rappels sur les cellules", src: "Cours, diapo 3" },
+    { id: "G3-q02", n: 1, q: "Quelle fonction assurent les mitochondries ?",
+      bonne: "La respiration cellulaire", faux: ["La photosynthèse", "La phagocytose des bactéries", "La fabrication des gamètes"],
+      expl: "Les mitochondries réalisent la respiration cellulaire, qui produit de l'énergie à partir de glucides. La photosynthèse a lieu dans les chloroplastes.",
+      notion: "Rappels sur les cellules", src: "Cours, diapo 3" },
+    { id: "G3-q03", n: 1, q: "Qu'est-ce qu'une endosymbiose ?",
+      bonne: "Une association durable et bénéfique : une cellule vit dans une autre",
+      faux: ["La digestion d'une cellule par une autre, juste après l'avoir phagocytée", "Le passage d'un plasmide d'une bactérie à une autre bactérie par contact", "La fusion de deux gamètes lors de la fécondation chez les eucaryotes"],
+      expl: "Il y a endosymbiose quand une cellule internalisée s'établit durablement dans la cellule hôte, avec un bénéfice pour les deux partenaires. Une cellule phagocytée puis digérée ne forme pas d'endosymbiose.",
+      notion: "Endosymbiose", src: "Cours, diapo 10 · BO" },
+    { id: "G3-q04", n: 1, q: "Qu'appelle-t-on un transfert horizontal de gènes ?",
+      bonne: "Un transfert de gènes entre individus sans lien de filiation",
+      faux: ["La transmission de gènes des parents à leurs descendants", "Un échange de fragments entre chromatides de chromosomes homologues", "La duplication d'un gène au sein d'un même génome"],
+      expl: "Un transfert horizontal se fait entre individus qui n'ont pas de relation de filiation, hors de la reproduction sexuée. La transmission des parents aux descendants est dite verticale.",
+      notion: "Transferts horizontaux", src: "Cours, diapo 14 · BO" },
+    { id: "G3-q05", n: 1, q: "Comment qualifie-t-on la transmission de gènes des parents à leurs descendants ?",
+      bonne: "Verticale", faux: ["Horizontale", "Transversale", "Endosymbiotique"],
+      expl: "La transmission des gènes des parents aux enfants est qualifiée de verticale ; un transfert entre individus sans lien de filiation est horizontal.",
+      notion: "Transferts horizontaux", src: "Cours, diapo 14 · BO" },
+    { id: "G3-q06", n: 1, q: "Quels sont les trois modes de transfert horizontal de gènes chez les bactéries ?",
+      bonne: "Transformation, transduction et conjugaison", faux: ["Mitose, méiose et fécondation", "Réplication, transcription et traduction", "Mutation, duplication et crossing-over"],
+      expl: "Les bactéries peuvent intégrer de l'ADN par transformation (ADN libre), transduction (par un virus) et conjugaison (par contact, souvent un plasmide).",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapo 24" },
+    { id: "G3-q07", n: 1, q: "Lors de la conjugaison bactérienne, comment l'ADN passe-t-il d'une bactérie à l'autre ?",
+      bonne: "Par contact direct entre bactéries, souvent sous forme de plasmide",
+      faux: ["Par un virus qui l'emporte puis l'injecte dans la bactérie receveuse", "Par absorption d'un fragment d'ADN libéré par une bactérie morte", "Par fusion complète des deux bactéries en une seule et même cellule"],
+      expl: "La conjugaison nécessite un contact entre une bactérie donneuse et une bactérie receveuse : un plasmide (petite molécule d'ADN circulaire) est transmis. Le passage par un virus est la transduction, l'absorption d'ADN libre la transformation.",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapos 19 et 24" },
+    { id: "G3-q08", n: 1, q: "Comment appelle-t-on le transfert d'ADN entre bactéries par l'intermédiaire d'un virus ?",
+      bonne: "La transduction", faux: ["La transformation", "La conjugaison", "L'endosymbiose"],
+      expl: "La transduction, ou transfert viral, est assurée par un virus de bactérie (bactériophage) qui emporte un fragment d'ADN d'une bactérie et l'injecte dans une autre.",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapos 19 et 24" },
+    { id: "G3-q09", n: 1, q: "Chez les animaux, d'où proviennent les mitochondries d'un nouvel individu ?",
+      bonne: "Du cytoplasme de l'ovocyte", faux: ["Du spermatozoïde uniquement", "À parts égales des deux gamètes", "Du noyau de la cellule-œuf"],
+      expl: "Lors de la fécondation, les organites sont apportés par le cytoplasme de l'ovocyte : on parle d'hérédité cytoplasmique, ou hérédité maternelle.",
+      notion: "Hérédité cytoplasmique", src: "Cours, diapo 12 · BO" },
+    { id: "G3-q10", n: 1, q: "Quelle part du génome humain serait d'origine virale ?",
+      bonne: "Environ 8 %", faux: ["Moins de 0,1 %", "Environ 80 %", "La totalité"],
+      expl: "On estime qu'environ 8 % du génome humain proviennent de virus, intégrés au cours de l'évolution par des transferts horizontaux.",
+      notion: "Transferts horizontaux et génome humain", src: "Cours, diapo 47 · BO" },
+    { id: "G3-q11", n: 1, q: "D'après les expériences d'Avery et MacLeod, quelle molécule est responsable de la transformation des pneumocoques R en S ?",
+      bonne: "L'ADN", faux: ["L'ARN", "Les protéines", "Les glucides de la capsule"],
+      expl: "Seule la destruction de l'ADN empêche la transformation des pneumocoques R en S ; la destruction des protéines ou de l'ARN ne l'empêche pas. Le facteur transformant est donc de l'ADN.",
+      notion: "Transformation bactérienne", src: "Cours, diapos 17 et 18 · BO" },
+
+    { id: "G3-q12", n: 2, q: "Une souris reçoit des pneumocoques S tués et des pneumocoques R vivants. Elle meurt, et son sang contient de nombreux pneumocoques S vivants. Comment l'expliquer ?",
+      bonne: "Des pneumocoques R ont été transformés en S grâce à un facteur des S tués",
+      faux: ["Les pneumocoques S tués ont repris vie au contact des pneumocoques R", "Les pneumocoques R sont virulents à eux seuls et ont tué la souris", "La souris a elle-même transformé les pneumocoques R en S"],
+      expl: "Les S tués ne sont pas virulents (expérience 3) et les R seuls non plus (expérience 2). La présence de S vivants montre que des R ont été transformés en S au contact des S morts, qui leur ont transféré un facteur les rendant virulents.",
+      notion: "Transformation bactérienne", src: "Cours, diapos 15 et 16 · BO" },
+    { id: "G3-q13", n: 2, q: "Dans les expériences de Griffith, pourquoi injecte-t-on aussi des pneumocoques S tués seuls ?",
+      bonne: "Pour montrer qu'ils ne sont plus virulents une fois tués",
+      faux: ["Pour montrer qu'ils restent virulents même tués", "Pour vérifier que les pneumocoques R sont virulents", "Pour transformer les pneumocoques S en pneumocoques R"],
+      expl: "Cette expérience témoin montre que les S tués ne provoquent pas la mort de la souris. La mort observée avec le mélange S tués + R vivants ne peut donc pas être due aux S tués seuls.",
+      notion: "Transformation bactérienne", src: "Cours, diapos 15 et 16" },
+    { id: "G3-q14", n: 2, q: "Les extraits de pneumocoques S traités par une enzyme qui détruit l'ADN ne transforment plus les pneumocoques R. Que montre ce résultat ?",
+      bonne: "Le facteur transformant est de l'ADN",
+      faux: ["Le facteur transformant est une protéine", "L'ADN est indispensable à la survie des pneumocoques R", "Toute enzyme empêche la croissance des pneumocoques R"],
+      expl: "Quand on détruit l'ADN, la transformation n'a plus lieu ; elle a toujours lieu quand on détruit les protéines ou l'ARN. Le facteur transféré est donc un fragment d'ADN, probablement un gène.",
+      notion: "Transformation bactérienne", src: "Cours, diapos 17 et 18" },
+    { id: "G3-q15", n: 2, q: "Pourquoi la transformation bactérienne est-elle un transfert horizontal ?",
+      bonne: "L'ADN passe d'une bactérie à une autre sans lien de filiation",
+      faux: ["L'ADN passe d'une bactérie mère à ses bactéries filles", "La bactérie transformée se divise ensuite par mitose", "Les deux bactéries appartiennent forcément à la même espèce"],
+      expl: "Le transfert se fait sans filiation et par simple contact avec l'ADN d'une autre bactérie : c'est un transfert horizontal. La transmission d'une bactérie à ses descendantes est verticale.",
+      notion: "Transferts horizontaux", src: "Cours, diapos 14 et 18" },
+    { id: "G3-q16", n: 2, q: "Qu'est-ce qui rend possibles des échanges de gènes entre organismes non apparentés ?",
+      bonne: "L'universalité de l'ADN et de sa structure dans le monde vivant",
+      faux: ["La reproduction sexuée possible entre des espèces très différentes", "La présence de chloroplastes dans toutes les cellules", "La capacité de toutes les cellules à se diviser"],
+      expl: "Tous les êtres vivants utilisent l'ADN, avec la même structure : un gène venu d'un autre organisme peut donc être intégré et exprimé par la cellule receveuse.",
+      notion: "Transferts horizontaux", src: "BO" },
+    { id: "G3-q17", n: 2, q: "Pourquoi les transferts horizontaux de gènes posent-ils un problème de santé publique ?",
+      bonne: "Ils propagent rapidement les gènes de résistance aux antibiotiques",
+      faux: ["Ils rendent les antibiotiques toxiques pour les cellules humaines", "Ils transforment certains virus en bactéries pathogènes pour l'être humain", "Ils empêchent l'action du système immunitaire contre les bactéries"],
+      expl: "Un gène de résistance à un antibiotique peut passer d'une bactérie à d'autres, y compris d'espèces différentes : la résistance se répand beaucoup plus vite que par mutation et transmission verticale.",
+      notion: "Conséquences des transferts horizontaux", src: "Cours, diapos 21 et 24 · BO" },
+    { id: "G3-q18", n: 2, q: "Comment fait-on produire de l'insuline humaine par des bactéries ?",
+      bonne: "On insère le gène humain de l'insuline dans un plasmide, puis on l'introduit dans des bactéries",
+      faux: ["On injecte directement de l'insuline humaine dans les bactéries pour qu'elles la copient", "On fusionne une cellule humaine avec une bactérie pour obtenir une cellule hybride", "On fait muter un gène bactérien jusqu'à ce qu'il produise de l'insuline"],
+      expl: "Le gène codant l'insuline est extrait d'une cellule humaine, intégré dans un plasmide, puis introduit dans des bactéries E. coli, qui expriment ce gène et produisent l'insuline.",
+      notion: "Applications biotechnologiques", src: "Cours, diapo 23 · BO" },
+    { id: "G3-q19", n: 2, q: "D'après le modèle du cours, pourquoi les chloroplastes sont-ils entourés de deux membranes ?",
+      bonne: "La membrane externe proviendrait de celle de l'hôte, lors de la phagocytose",
+      faux: ["Ils se seraient formés par un repli de l'enveloppe du noyau de la cellule hôte", "Ils proviendraient de la fusion d'une mitochondrie et d'une cyanobactérie", "Tous les organites de la cellule sont entourés de deux membranes"],
+      expl: "En phagocytant la cyanobactérie, la cellule hôte l'a entourée d'une portion de sa propre membrane : l'organite garde sa membrane d'origine bactérienne et une membrane externe issue de l'hôte.",
+      notion: "Origine des chloroplastes", src: "Cours, diapos 7 et 9",
+      verif: "Votre document 4 dit « pouvant correspondre à une membrane de phagocytose » : j'ai gardé le conditionnel. Pour les chloroplastes, la recherche actuelle rattache plutôt la membrane externe à la membrane externe de la cyanobactérie elle-même ; le modèle de phagocytose reste celui des manuels." },
+    { id: "G3-q20", n: 2, q: "Pourquoi le génome du chloroplaste (87 gènes) est-il bien plus petit que celui de la cyanobactérie ancestrale (1 500 à 10 000 gènes) ?",
+      bonne: "De nombreux gènes ont été transférés vers le noyau de l'hôte ou perdus",
+      faux: ["Le chloroplaste a perdu tout son ADN lors de la phagocytose", "La cyanobactérie a fusionné plusieurs de ses gènes entre eux", "Les gènes du chloroplaste ont été détruits par les enzymes de l'hôte"],
+      expl: "Au cours des générations, le génome de la cyanobactérie intégrée a régressé : environ 1 400 gènes ont été transférés vers le noyau de la cellule hôte, d'autres ont été perdus. Le chloroplaste a gardé un petit génome, il n'a pas perdu tout son ADN.",
+      notion: "Origine des chloroplastes", src: "Cours, diapos 8 et 9 · BO" },
+    { id: "G3-q21", n: 2, q: "Sur un arbre phylogénétique du vivant construit à partir de séquences d'ADN, où se place l'ADN des mitochondries ?",
+      bonne: "Parmi les eubactéries", faux: ["Parmi les eucaryotes, près de l'ADN du noyau", "Parmi les archées", "À l'écart de tous les autres êtres vivants"],
+      expl: "L'ADN des mitochondries se range parmi les eubactéries, et celui des chloroplastes près des cyanobactéries : c'est un argument fort en faveur de l'origine bactérienne de ces organites.",
+      notion: "Origine des mitochondries", src: "Cours, diapo 7 (document 5)" },
+    { id: "G3-q22", n: 2, q: "Quel nouveau caractère le gène de la syncytine, d'origine virale, a-t-il apporté à certains mammifères ?",
+      bonne: "La fusion de cellules de l'embryon pour former le placenta",
+      faux: ["La résistance de l'embryon aux infections virales", "La production de chlorophylle par les cellules du placenta", "La capacité de digérer la cellulose"],
+      expl: "La syncytine permet la fusion de certaines cellules de l'embryon en cellules géantes à plusieurs noyaux, qui forment le placenta. Ce gène ressemble au gène d'une protéine d'enveloppe de virus, qui permet au virus de fusionner avec sa cellule cible.",
+      notion: "Transferts horizontaux et génome humain", src: "Cours, diapos 39 à 41" },
+    { id: "G3-q23", n: 2, q: "Les pucerons roses produisent des caroténoïdes, des pigments que les autres animaux ne savent pas fabriquer. D'où viennent les gènes concernés ?",
+      bonne: "De champignons, par transfert horizontal", faux: ["De leurs ancêtres animaux, par transmission verticale", "Des plantes qu'ils consomment, par digestion des pigments", "D'une mutation apparue chez chaque puceron"],
+      expl: "Les gènes de synthèse des caroténoïdes des pucerons sont issus de champignons : ils ont été acquis par transfert horizontal et donnent un nouveau caractère, la couleur rose ou orangée.",
+      notion: "Conséquences évolutives des transferts", src: "Cours, diapos 44 à 46" },
+    { id: "G3-q24", n: 2, q: "Une mutation fait apparaître un codon stop au milieu de la séquence d'un gène. Quelle est la conséquence la plus probable ?",
+      bonne: "La protéine est tronquée et généralement non fonctionnelle",
+      faux: ["La protéine est plus longue que la protéine normale", "Le gène est recopié deux fois lors de la réplication", "La protéine est identique, car le code génétique est redondant"],
+      expl: "Un codon stop arrête la traduction : la protéine est raccourcie (tronquée) et perd en général sa fonction. C'est ce qu'on observe chez la souche mutante de l'ECE, dont les chloroplastes restent incolores.",
+      notion: "Démarche de l'ECE", src: "Cours, diapos 34 et 35" },
+    { id: "G3-q25", n: 2, q: "Quel ordre d'événements explique l'origine des chloroplastes ?",
+      bonne: "Phagocytose d'une cyanobactérie, maintien durable dans l'hôte, puis transfert de gènes vers le noyau",
+      faux: ["Transfert de gènes vers le noyau, puis phagocytose d'une cyanobactérie, puis maintien dans l'hôte", "Maintien durable d'une cyanobactérie à l'extérieur de l'hôte, puis phagocytose", "Phagocytose d'une cyanobactérie, digestion complète, puis apparition du chloroplaste"],
+      expl: "Une cellule eucaryote a phagocyté une cyanobactérie sans la digérer ; l'association est devenue durable (endosymbiose), puis une grande partie des gènes de la cyanobactérie a été transférée vers le noyau de l'hôte.",
+      notion: "Origine des chloroplastes", src: "Cours, diapos 8 et 9 · BO" },
+    { id: "G3-q35", n: 2, q: "Chez Acinetobacter baumannii, bactérie responsable d'infections à l'hôpital, environ un tiers des gènes de résistance aux antibiotiques sont portés par des plasmides. Pourquoi est-ce préoccupant ?",
+      bonne: "Ces plasmides peuvent passer à d'autres bactéries, même d'autres espèces, par conjugaison",
+      faux: ["Ces plasmides peuvent passer aux cellules du patient, par conjugaison, lors de l'infection", "Ces plasmides provoquent de nouvelles mutations dans le chromosome de la bactérie", "Ces plasmides ne peuvent passer qu'aux bactéries filles, par transmission verticale"],
+      expl: "Un plasmide passe d'une bactérie à une autre par conjugaison, y compris entre espèces différentes : les gènes de résistance qu'il porte se propagent rapidement. Cela contribue à la forte hausse des souches résistantes (plus de la moitié des souches résistantes à l'imipénème à Taïwan en 2010). La conjugaison se fait entre bactéries, pas vers les cellules humaines.",
+      notion: "Conséquences des transferts horizontaux", src: "Cours, diapos 19, 21 et 24 · BO" },
+    { id: "G3-q26", n: 2, fig: {id:"G3-f02", letters:{2:"B"}, show:[1,3,4,6]}, q: "Sur ce schéma, comment s'appelle le mode de transfert repéré par la lettre B ?",
+      bonne: "La transduction, par un virus", faux: ["La transformation, par de l'ADN libre", "La conjugaison, par un plasmide", "L'endosymbiose, par phagocytose"],
+      expl: "Dans le mode B, un virus de bactérie (bactériophage) emporte un fragment d'ADN d'une bactérie infectée et l'injecte dans une autre bactérie : c'est la transduction, ou transfert viral.",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapos 19 et 24", verif: "Schéma original (G3-f02) : à valider." },
+
+    { id: "G3-q27", n: 3, q: "Le génome de la mitochondrie compte 67 gènes, contre 1 600 chez son plus proche parent bactérien libre. Quelle part des gènes ancestraux la mitochondrie a-t-elle conservée ?",
+      bonne: "Environ 4 %", faux: ["Environ 24 %", "Environ 42 %", "Environ 96 %"],
+      expl: "67 / 1 600 ≈ 0,042, soit environ 4 %. 96 % correspond à la part des gènes perdus ou transférés ; 24 vient de l'inversion du calcul (1 600 / 67).",
+      notion: "Origine des mitochondries", src: "Cours, diapo 8 (document 6)" },
+    { id: "G3-q28", n: 3, q: "Parmi ces observations, laquelle soutient le mieux l'origine bactérienne des mitochondries ?",
+      bonne: "Elles ont leur propre ADN et des ribosomes de la même taille que ceux des bactéries",
+      faux: ["Elles produisent de l'énergie utilisée par toute la cellule eucaryote", "Elles sont présentes dans les cellules animales comme dans les cellules végétales", "Elles sont délimitées par des membranes, comme le noyau"],
+      expl: "Un ADN propre et des ribosomes de type bactérien sont des caractères partagés avec les bactéries. Les autres observations sont vraies, mais ne disent rien de l'origine des mitochondries : le noyau, lui aussi, est délimité par des membranes.",
+      notion: "Origine des mitochondries", src: "Cours, diapo 7 (document 4)" },
+    { id: "G3-q29", n: 3, q: "Le chloroplaste ne code que 87 protéines, alors qu'environ 2 300 autres protéines lui sont nécessaires. Que peut-on en déduire ?",
+      bonne: "Il dépend de gènes du noyau, dont beaucoup viennent de la cyanobactérie",
+      faux: ["Il fabrique lui-même toutes ces protéines à partir de ses 87 gènes", "Il récupère toutes ces protéines dans le milieu extérieur à la cellule", "Il ne peut pas fonctionner et se dégrade à chaque génération"],
+      expl: "Environ 2 300 protéines sont fabriquées à partir de gènes du noyau puis importées dans le chloroplaste ; une partie de ces gènes vient de la cyanobactérie ancestrale (environ 1 400 gènes transférés). L'organite ne peut plus vivre seul : il dépend de la cellule hôte.",
+      notion: "Origine des chloroplastes", src: "Cours, diapo 8 (document 7) · BO" },
+    { id: "G3-q30", n: 3, q: "Un homme et une femme sont chacun atteints d'une maladie due à une mutation de leur ADN mitochondrial. Lequel des deux risque de la transmettre à ses enfants ?",
+      bonne: "Seulement la femme, car les mitochondries viennent de l'ovocyte",
+      faux: ["Seulement l'homme, car les mitochondries viennent du spermatozoïde", "Les deux, comme pour un gène porté par un autosome", "Aucun des deux, car l'ADN mitochondrial n'est pas transmis"],
+      expl: "Les mitochondries d'un nouvel individu sont apportées par le cytoplasme de l'ovocyte : c'est l'hérédité cytoplasmique, ou maternelle. Une mère peut transmettre une mutation de son ADN mitochondrial ; un père, non.",
+      notion: "Hérédité cytoplasmique", src: "Cours, diapo 12 · BO",
+      verif: "Application construite à partir de la remarque de la diapo 12 (hérédité maternelle)." },
+    { id: "G3-q31", n: 3, q: "Des syncytines différentes sont présentes chez des groupes de mammifères éloignés (rongeurs, primates, carnivores…), mais pas chez les oiseaux ni les poissons. Que suggère ce constat ?",
+      bonne: "Plusieurs transferts depuis des virus ont eu lieu, de façon indépendante",
+      faux: ["Un seul transfert s'est produit chez l'ancêtre commun de tous les vertébrés", "Les syncytines sont apparues par mutation, sans aucun lien avec les virus", "Les mammifères se sont transmis le gène entre espèces par reproduction sexuée"],
+      expl: "Des syncytines différentes chez des groupes éloignés, et leur absence chez d'autres vertébrés, indiquent plusieurs transferts horizontaux indépendants depuis des virus au cours de l'évolution, et non un transfert unique chez un ancêtre commun.",
+      notion: "Transferts horizontaux et évolution", src: "Cours, diapos 42 et 43" },
+    { id: "G3-q32", n: 3, q: "Des bactéries sensibles à un antibiotique sont mises en contact avec de l'ADN extrait de bactéries résistantes, puis tuées. Quelques heures plus tard, certaines bactéries sont devenues résistantes. Quel mode de transfert est en jeu ?",
+      bonne: "La transformation", faux: ["La conjugaison", "La transduction", "L'endosymbiose"],
+      expl: "Les bactéries receveuses ont intégré de l'ADN libre, issu de bactéries mortes : c'est la transformation. La conjugaison exige le contact avec une bactérie donneuse vivante, la transduction un virus.",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapos 19, 20 et 24",
+      verif: "Situation construite à partir des définitions du cours." },
+    { id: "G3-q33", n: 3, q: "Deux souches bactériennes échangent un gène quand elles sont en contact direct, mais pas quand un filtre laisse passer l'ADN et les virus tout en les empêchant de se toucher. Quel mode de transfert est en jeu ?",
+      bonne: "La conjugaison", faux: ["La transformation", "La transduction", "La mutation"],
+      expl: "Le transfert n'a lieu qu'avec un contact direct entre bactéries, alors que l'ADN libre et les virus traversent le filtre : ce n'est ni une transformation ni une transduction, mais une conjugaison.",
+      notion: "Transferts horizontaux chez les bactéries", src: "Cours, diapos 19 et 24",
+      verif: "Situation construite (inspirée d'une expérience classique en tube en U) ; elle ne figure pas dans votre cours." },
+    { id: "G3-q34", n: 3, q: "Données de l'ECE (2014) : le gène psbO, présent dans le noyau des algues, est absent des cellules animales. Sa séquence chez la limace Elysia est identique à celle de l'algue Vaucheria dont elle se nourrit (100 %), et un peu différente de celle d'autres algues. Quelle hypothèse ces données suggèrent-elles ?",
+      bonne: "Un transfert horizontal du gène de l'algue Vaucheria vers la limace",
+      faux: ["Une transmission verticale depuis un ancêtre commun aux algues et aux limaces", "Un transfert du gène de la limace vers l'algue Vaucheria", "Une duplication du gène dans le génome de la limace"],
+      expl: "Le gène est absent des animaux mais présent chez les algues, et la séquence de la limace est identique à celle de l'algue qu'elle consomme : ces données suggèrent un transfert de Vaucheria vers Elysia. Attention : c'est une hypothèse tirée des données de l'exercice. L'analyse du génome d'Elysia publiée depuis n'a pas confirmé ce transfert.",
+      notion: "Démarche de l'ECE", src: "Cours, diapos 26 à 38" }
+  ],
+  cartes: [
+    { id: "G3-c01", t: "Définition", q: "Qu'est-ce qu'un transfert horizontal de gènes ?", a: "Un transfert de gènes sans lien de filiation.", plus: "Vertical : des parents aux descendants.", src: "Cours, diapo 14 · BO" },
+    { id: "G3-c02", t: "Mécanismes", q: "Quels sont les trois modes de transfert bactérien ?", a: "Transformation, transduction, conjugaison.", plus: "ADN libre ; par un virus ; par contact (plasmide).", src: "Cours, diapos 19 et 24" },
+    { id: "G3-c03", t: "Expériences", q: "Que montrent les expériences de Griffith et d'Avery ?", a: "Un fragment d'ADN peut transformer une bactérie.", plus: "Pneumocoques R transformés en S par l'ADN des S tués.", src: "Cours, diapos 15 à 18 · BO" },
+    { id: "G3-c04", t: "Santé", q: "Pourquoi les transferts horizontaux inquiètent-ils en santé ?", a: "Ils propagent la résistance aux antibiotiques.", plus: "Gènes de résistance souvent portés par des plasmides.", src: "Cours, diapos 21 et 24 · BO" },
+    { id: "G3-c05", t: "Application", q: "Quelle application biotechnologique en découle ?", a: "Faire produire des molécules par des bactéries.", plus: "Ex : insuline humaine produite par E. coli.", src: "Cours, diapo 23 · BO" },
+    { id: "G3-c06", t: "Définition", q: "Qu'est-ce qu'une endosymbiose ?", a: "Une cellule vit durablement dans une autre.", plus: "Avec un bénéfice pour les deux partenaires.", src: "Cours, diapo 10 · BO" },
+    { id: "G3-c07", t: "Origine", q: "D'où viennent les mitochondries et les chloroplastes ?", a: "De bactéries intégrées par endosymbiose.", plus: "Chloroplaste : cyanobactérie ancestrale.", src: "Cours, diapos 5 à 9 · BO" },
+    { id: "G3-c08", t: "Évolution", q: "Pourquoi le génome des organites est-il réduit ?", a: "Gènes transférés vers le noyau ou perdus.", plus: "Chloroplaste : 87 gènes, contre 1 500 à 10 000.", src: "Cours, diapo 8 · BO" },
+    { id: "G3-c09", t: "Définition", q: "Qu'est-ce que l'hérédité cytoplasmique ?", a: "La transmission des organites par l'ovocyte.", plus: "On parle aussi d'hérédité maternelle.", src: "Cours, diapo 12 · BO" },
+    { id: "G3-c10", t: "Exemple", q: "Quel transfert horizontal dans l'histoire du génome humain ?", a: "Le gène de la syncytine, d'origine virale.", plus: "Il permet la formation du placenta ; 8 % du génome serait d'origine virale.", src: "Cours, diapos 39 à 47" },
+    { id: "G3-c11", t: "Schéma", fig: "G3-f01", q: "Légende l'endosymbiose à l'origine des chloroplastes.", a: "Phagocytose d'une cyanobactérie, double membrane, transfert de gènes vers le noyau, chloroplaste.", src: "Schéma original d'après votre diapo 9" },
+    { id: "G3-c12", t: "Schéma", fig: "G3-f02", q: "Légende les trois modes de transfert horizontal.", a: "Transformation (fragment d'ADN), transduction (virus), conjugaison (plasmide).", src: "Schéma original · Cours, diapos 19 et 24" }
   ]
 });
 
