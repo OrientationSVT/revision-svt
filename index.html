@@ -103,6 +103,12 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 .fig .dead{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
 .fig .phage{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
 .fig .pont{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.fig .cellg{fill:none;stroke:var(--ink);stroke-width:1.4}
+.fig .hd{fill:var(--pri-soft)}
+.fig .zone{fill:var(--pri-soft);stroke:var(--ink);stroke-width:1.2}
+.fig .pA{fill:#3b6fd8} .fig .pB{fill:#e08a2e}
+.fig .barr{fill:none;stroke:#2a8fd4;stroke-width:9;stroke-linecap:round}
+.fig .nox{stroke:#e04848;stroke-width:4;stroke-linecap:round}
 .fig .cov rect{fill:var(--pri)} .fig .cov text{fill:var(--pri-ink);font-weight:800}
 .fz{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none} .fz .fl{visibility:hidden} .fz.on .fl{visibility:visible} .fz.on .cov{display:none}
 .fig .let circle{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2} .fig .let text{fill:var(--warn);font-weight:800}
@@ -975,6 +981,257 @@ CHAPITRES.push({
   ]
 });
 
+CHAPITRES.push({
+  id: "G4",
+  court: "Ch. 4 · Évolution des populations",
+  titre: "Génétique et évolution · Chapitre 4 : L'inéluctable évolution des génomes au sein des populations",
+  /* Schémas : figures dessinées (SVG), schémas à dessiner */
+  figs: {
+    "G4-f01": { titre: "Tableau de rencontre des gamètes selon Hardy-Weinberg", vb: "0 0 400 372",
+      labels: {1:"p", 2:"q", 3:"p²", 4:"pq", 5:"q²", 6:"2pq"},
+      draw: (L,A,H)=>{
+        let s=H.t(260,22,"Gamètes mâles")+`<text class="bt" transform="translate(40,216) rotate(-90)" text-anchor="middle">Gamètes femelles</text>`;
+        s+=`<rect class="cellg" x="60" y="40" width="320" height="296"/><rect class="hd" x="60" y="40" width="96" height="56"/>`;
+        s+=`<line class="ln" x1="156" y1="40" x2="156" y2="336"/><line class="ln" x1="268" y1="40" x2="268" y2="336"/><line class="ln" x1="60" y1="96" x2="380" y2="96"/><line class="ln" x1="60" y1="216" x2="380" y2="216"/>`;
+        s+=H.t(108,74,"fréquences");
+        s+=H.t(212,62,"A")+L(1,212,88)+H.t(324,62,"a")+L(2,324,88);
+        s+=H.t(108,148,"A")+L(1,108,180)+H.t(108,268,"a")+L(2,108,300);
+        s+=H.t(212,146,"(A//A)")+L(3,212,184)+H.t(324,146,"(A//a)")+L(4,324,184);
+        s+=H.t(212,266,"(A//a)")+L(4,212,304)+H.t(324,266,"(a//a)")+L(5,324,304);
+        s+=H.t(240,360,"Fréquence des hétérozygotes :","end")+L(6,252,360,"start");
+        return s;
+      } },
+    "G4-f02": { titre: "Formation d'une nouvelle espèce", vb: "0 0 400 470",
+      labels: {1:"Population d'origine", 2:"Barrière géographique", 3:"Différenciation génétique", 4:"Isolement reproducteur", 5:"Deux espèces"},
+      draw: (L,A,H)=>{
+        const dots=(cx,cy,list)=>list.map((c,i)=>{const col=i%5,row=Math.floor(i/5);return `<circle class="p${c}" cx="${cx-44+col*22}" cy="${cy-14+row*22}" r="7"/>`;}).join("");
+        let s=`<ellipse class="zone" cx="200" cy="70" rx="140" ry="40"/>`;
+        s+=dots(200,70,["A","B","A","A","B","B","A","B","A","B"]);
+        s+=A([200,136],[200,160],0);
+        s+=`<ellipse class="zone" cx="105" cy="230" rx="82" ry="38"/><ellipse class="zone" cx="295" cy="230" rx="82" ry="38"/>`;
+        s+=`<path class="barr" d="M200,190 q-8,10 0,20 t0,20 t0,20 t0,20"/>`;
+        s+=dots(105,230,["A","A","B","A","A","A","A","A","B","A"])+dots(295,230,["B","B","A","B","B","B","B","A","B","B"]);
+        s+=A([200,298],[200,322],0);
+        s+=`<ellipse class="zone" cx="110" cy="368" rx="82" ry="38"/><ellipse class="zone" cx="290" cy="368" rx="82" ry="38"/>`;
+        s+=dots(110,368,["A","A","A","A","A","A","A","A","A","A"])+dots(290,368,["B","B","B","B","B","B","B","B","B","B"]);
+        s+=`<line class="nox" x1="190" y1="358" x2="210" y2="378"/><line class="nox" x1="210" y1="358" x2="190" y2="378"/>`;
+        s+=L(1,200,128)+L(2,210,180,"start")+L(3,200,292)+L(4,200,432)+L(5,200,458);
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "G4-s01", fig: "G4-f02", titre: "Formation d'une nouvelle espèce",
+      consigne: "Schématise comment deux populations d'une même espèce, séparées par une barrière, peuvent devenir deux espèces distinctes.",
+      criteres: ["Une population d'origine présentant une diversité génétique", "Une barrière qui arrête les échanges de gènes entre deux populations", "Une différenciation génétique due aux mutations, à la sélection naturelle et à la dérive", "Un isolement reproducteur : plus de descendance fertile entre les deux populations", "Deux espèces distinctes", "Un titre et des légendes"],
+      src: "Cours, diapos 32 et 41 · BO", verif: "Schéma original : à valider." }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "G4-q01", n: 1, q: "Qu'est-ce qu'une population ?",
+      bonne: "Des individus d'une même espèce, sur un territoire, qui se reproduisent surtout entre eux",
+      faux: ["Tous les individus d'une même espèce, quel que soit le territoire où ils vivent sur Terre", "Des individus d'espèces différentes qui vivent ensemble sur un même territoire", "Des individus génétiquement identiques, tous issus d'un même parent par clonage"],
+      expl: "Une population est un ensemble d'individus d'une même espèce qui occupent un même territoire et ont donc tendance à se reproduire majoritairement entre eux. Une espèce comprend en général plusieurs populations.",
+      notion: "Populations", src: "Cours, diapo 2 · BO" },
+    { id: "G4-q02", n: 1, q: "Qu'est-ce que la fréquence d'un allèle dans une population ?",
+      bonne: "La proportion de cet allèle parmi tous les exemplaires du gène",
+      faux: ["La proportion d'individus qui portent au moins un exemplaire de cet allèle", "La proportion d'individus homozygotes pour cet allèle", "Le nombre de fois que cet allèle apparaît par mutation à chaque génération"],
+      expl: "La fréquence allélique est la proportion d'un allèle dans la population, en comptant les deux exemplaires du gène de chaque individu. C'est un nombre entre 0 et 1. Un hétérozygote compte pour un exemplaire, un homozygote pour deux.",
+      notion: "Fréquences alléliques", src: "Cours, diapos 2 et 7" },
+    { id: "G4-q03", n: 1, q: "Que signifie le mot « panmixie » ?",
+      bonne: "Les accouplements se font au hasard", faux: ["Les individus choisissent un partenaire qui leur ressemble", "Les individus se déplacent d'une population à l'autre", "Tous les allèles d'un gène sont présents dans la population"],
+      expl: "La panmixie, une des conditions de l'équilibre de Hardy-Weinberg, signifie que les accouplements se font au hasard, sans préférence sexuelle. Choisir un partenaire qui vous ressemble est justement un écart à la panmixie.",
+      notion: "Conditions de Hardy-Weinberg", src: "Cours, diapos 4 et 27" },
+    { id: "G4-q04", n: 1, q: "Laquelle de ces situations fait partie des conditions de l'équilibre de Hardy-Weinberg ?",
+      bonne: "Une population de très grande taille", faux: ["Une sélection naturelle très forte", "Des migrations très fréquentes", "Des mutations très nombreuses"],
+      expl: "Les cinq conditions sont : panmixie, absence de mutations, absence de sélection naturelle, absence de migrations et population de grande taille (considérée comme infinie). La sélection, les migrations et les mutations éloignent de l'équilibre.",
+      notion: "Conditions de Hardy-Weinberg", src: "Cours, diapo 4" },
+    { id: "G4-q05", n: 1, q: "Dans une population à l'équilibre de Hardy-Weinberg, à quoi est égale la fréquence des hétérozygotes (A//a) ?",
+      bonne: "2pq", faux: ["pq", "p²", "p + q"],
+      expl: "À l'équilibre : f(A//A) = p², f(A//a) = 2pq et f(a//a) = q². On compte 2pq, car un hétérozygote peut recevoir A de la mère et a du père, ou l'inverse. Et p + q = 1.",
+      notion: "Loi de Hardy-Weinberg", src: "Cours, diapos 5 et 6" },
+    { id: "G4-q06", n: 1, q: "Dans une population à l'équilibre de Hardy-Weinberg, que deviennent les fréquences alléliques d'une génération à l'autre ?",
+      bonne: "Elles restent constantes", faux: ["Elles augmentent pour l'allèle dominant", "Elles tendent toutes vers 0,5", "Elles varient au hasard"],
+      expl: "À l'équilibre de Hardy-Weinberg, les fréquences alléliques et génotypiques restent constantes : la population n'évolue pas génétiquement. Un allèle dominant n'augmente pas en fréquence pour autant.",
+      notion: "Loi de Hardy-Weinberg", src: "Cours, diapo 5 · BO" },
+    { id: "G4-q07", n: 1, q: "Qu'est-ce que la dérive génétique ?",
+      bonne: "Une variation au hasard des fréquences alléliques, forte dans les petites populations",
+      faux: ["Une variation des fréquences alléliques due à l'avantage que procure un allèle dans le milieu", "L'apparition de nouveaux allèles par mutation dans une population", "L'arrivée de nouveaux allèles apportés par des individus migrants"],
+      expl: "La dérive génétique est l'effet du hasard sur la transmission des allèles d'une génération à l'autre. Elle est d'autant plus forte que la population est petite. Un allèle avantageux qui se répand relève de la sélection naturelle.",
+      notion: "Dérive génétique", src: "Cours, diapos 27, 29 et 30 · BO" },
+    { id: "G4-q08", n: 1, q: "Qu'appelle-t-on l'effet fondateur ?",
+      bonne: "Un petit groupe isolé n'emporte qu'un échantillon d'allèles de la population d'origine",
+      faux: ["Une population fondée par de nombreux migrants garde les mêmes fréquences d'allèles", "Les premiers individus d'une espèce sont toujours les mieux adaptés à leur milieu", "Les mutations apparaissent surtout chez les individus qui fondent une population"],
+      expl: "Quand un petit groupe s'isole, il n'emporte qu'un échantillon des allèles de la population d'origine : les fréquences y sont différentes. L'effet fondateur est une forme particulière de dérive génétique.",
+      notion: "Dérive génétique", src: "Cours, diapo 29" },
+    { id: "G4-q09", n: 1, q: "Selon la définition biologique vue au lycée, qu'est-ce qu'une espèce ?",
+      bonne: "Des individus interféconds, capables de donner une descendance fertile",
+      faux: ["Des individus qui se ressemblent fortement par leur aspect extérieur", "Des individus qui vivent ensemble sur un même territoire géographique", "Des individus qui possèdent tous exactement le même génome"],
+      expl: "Une espèce est un groupe d'individus interféconds, capables de donner naissance à une descendance fertile dans des conditions naturelles. La ressemblance ne suffit pas, et les individus d'une espèce ont des génomes différents.",
+      notion: "Notion d'espèce", src: "Cours, diapos 32 et 33" },
+    { id: "G4-q10", n: 1, q: "Comment appelle-t-on la sélection liée à l'accès aux partenaires sexuels ?",
+      bonne: "La sélection sexuelle", faux: ["La dérive génétique", "L'effet fondateur", "La panmixie"],
+      expl: "La sélection sexuelle favorise les individus qui accèdent plus facilement aux partenaires et se reproduisent davantage : c'est le cas, à l'inverse, des martins-pêcheurs blancs, qui trouvent plus difficilement un partenaire.",
+      notion: "Sélection", src: "Cours, diapos 24 et 25" },
+    { id: "G4-q11", n: 1, q: "Quelle technique permet de savoir si deux populations échangent encore des gènes ?",
+      bonne: "Le séquençage et la comparaison de leur ADN", faux: ["La comparaison détaillée de leur morphologie", "Le recensement précis de leurs effectifs", "Le comptage de leurs chromosomes au microscope"],
+      expl: "En séquençant tout ou partie du génome d'individus de chaque population, on détermine s'ils échangent du matériel génétique (très peu de différences) ou depuis combien de temps ils n'en échangent plus.",
+      notion: "Notion d'espèce", src: "Cours, diapo 37 · BO" },
+
+    { id: "G4-q12", n: 2, q: "Les martins-pêcheurs blancs, porteurs d'un allèle mutant récessif, trouvent difficilement un partenaire. Comment évolue la fréquence de cet allèle au fil des générations ?",
+      bonne: "Elle diminue : c'est un effet de la sélection sexuelle",
+      faux: ["Elle reste stable, car l'allèle ne diminue pas la survie", "Elle augmente, car un allèle rare est avantagé", "Elle devient nulle dès la génération suivante"],
+      expl: "Les oiseaux blancs se reproduisent moins : ils transmettent moins l'allèle mutant, dont la fréquence diminue. Elle ne tombe pas à zéro d'un coup, car l'allèle est aussi porté par des hétérozygotes, non désavantagés.",
+      notion: "Sélection", src: "Cours, diapos 24 et 25" },
+    { id: "G4-q13", n: 2, q: "Les drosophiles à ailes vestigiales (vg//vg) ne peuvent pas voler et meurent plus tôt. Comment évolue la fréquence de l'allèle vg ?",
+      bonne: "Elle diminue : c'est un effet de la sélection naturelle",
+      faux: ["Elle reste stable, car l'allèle vg est récessif", "Elle augmente, car les hétérozygotes sont plus nombreux", "Elle évolue au hasard : c'est un effet de la dérive génétique"],
+      expl: "Les mouches (vg//vg) meurent avant de se reproduire autant que les autres : elles transmettent moins l'allèle vg, dont la fréquence diminue. Le modèle numérique de l'activité le montre.",
+      notion: "Sélection", src: "Cours, diapos 22 et 23" },
+    { id: "G4-q14", n: 2, q: "Pourquoi la dérive génétique a-t-elle plus d'effet dans une petite population ?",
+      bonne: "Le hasard y pèse plus : quelques événements suffisent à changer les fréquences",
+      faux: ["Les mutations y apparaissent beaucoup plus souvent que dans une grande population", "La sélection naturelle y est plus forte, car les ressources y sont plus rares", "Les individus y migrent davantage vers les populations voisines"],
+      expl: "Dans une petite population, la transmission de chaque allèle dépend de peu d'individus : le hasard (qui se reproduit, quel allèle est transmis) modifie fortement les fréquences, jusqu'à faire disparaître des allèles.",
+      notion: "Dérive génétique", src: "Cours, diapos 21, 27 et 30" },
+    { id: "G4-q15", n: 2, q: "Le guépard, longtemps réduit à de très petits effectifs, présente une diversité génétique très faible. Quelle conséquence pour l'espèce ?",
+      bonne: "Une capacité réduite à s'adapter si son milieu change",
+      faux: ["Une meilleure résistance aux maladies grâce à des individus semblables", "Une augmentation rapide du nombre de nouveaux allèles", "Aucune conséquence, car la diversité génétique ne joue aucun rôle"],
+      expl: "La dérive a fait disparaître de nombreux allèles. Avec moins de variabilité, la population a moins de chances de compter des individus capables de survivre à un changement du milieu, comme une nouvelle maladie.",
+      notion: "Dérive génétique", src: "Cours, diapo 30 (notes)" },
+    { id: "G4-q16", n: 2, q: "Quel rôle jouent les mutations dans l'évolution des populations ?",
+      bonne: "Elles créent de nouveaux allèles, sur lesquels agissent la sélection et la dérive",
+      faux: ["Elles éliminent peu à peu les allèles défavorables, ce qui stabilise la population", "Elles rendent les fréquences alléliques constantes au fil des générations", "Elles ne concernent que les petites populations, où la dérive est forte"],
+      expl: "Les mutations sont la source de nouveaux allèles. La sélection naturelle (allèles favorables ou défavorables) et la dérive (hasard) modifient ensuite leurs fréquences.",
+      notion: "Facteurs d'évolution", src: "Cours, diapos 4 et 27 · BO" },
+    { id: "G4-q17", n: 2, q: "Pourquoi des migrations entre populations les écartent-elles de l'équilibre de Hardy-Weinberg ?",
+      bonne: "Elles apportent ou emportent des allèles, ce qui modifie leurs fréquences",
+      faux: ["Elles provoquent de nombreuses mutations chez les individus migrants", "Elles rendent les migrants incapables de se reproduire avec les autres", "Elles éliminent les individus les moins résistants pendant le voyage"],
+      expl: "Les migrants apportent des allèles dans la population qui les accueille, et en retirent à leur population d'origine : c'est un flux génétique, qui modifie les fréquences alléliques.",
+      notion: "Facteurs d'évolution", src: "Cours, diapos 4 et 27" },
+    { id: "G4-q18", n: 2, q: "Dans une population de lamiers, on observe beaucoup moins d'hétérozygotes que prévu. Certaines fleurs s'autofécondent sans s'ouvrir. Quelle condition de Hardy-Weinberg n'est pas respectée ?",
+      bonne: "La panmixie", faux: ["L'absence de mutation", "L'absence de migration", "La grande taille de la population"],
+      expl: "Une fleur qui s'autoféconde ne se croise pas au hasard avec les autres : la panmixie n'est pas respectée. L'autofécondation fait augmenter la proportion d'homozygotes et diminuer celle d'hétérozygotes.",
+      notion: "Écarts à l'équilibre", src: "Cours, diapos 15 et 17" },
+    { id: "G4-q19", n: 2, q: "À quoi sert le modèle de Hardy-Weinberg pour étudier une population réelle ?",
+      bonne: "De référence : un écart à l'équilibre révèle qu'un facteur d'évolution agit",
+      faux: ["À prévoir exactement les fréquences alléliques d'une population dans mille ans", "À prouver que les populations réelles n'évoluent jamais génétiquement", "À mesurer la vitesse à laquelle apparaissent les mutations"],
+      expl: "Les cinq conditions ne sont jamais toutes réunies dans la nature. Le modèle sert de référence : en comparant effectifs observés et attendus, on détecte un écart, qui signale l'action d'un facteur (sélection, dérive, migration, mutation, accouplements non aléatoires).",
+      notion: "Loi de Hardy-Weinberg", src: "Cours, diapos 7, 15 à 17 et 27 · BO" },
+    { id: "G4-q20", n: 2, q: "Pourquoi le critère d'interfécondité est-il parfois difficile à appliquer ?",
+      bonne: "Des populations rares ou séparées se rencontrent peu : on observe mal leur reproduction",
+      faux: ["Les individus d'une même espèce ne se reproduisent jamais en captivité, même en zoo", "Les espèces se reproduisent presque toutes sans reproduction sexuée, par clonage", "Les hybrides entre populations sont toujours stériles, sans exception"],
+      expl: "Il est souvent impossible d'observer si deux populations s'accouplent et ont une descendance fertile : animaux rares ou solitaires (ours), populations qui vivent dans des milieux différents (éléphants). Le séquençage de l'ADN apporte alors un éclairage.",
+      notion: "Notion d'espèce", src: "Cours, diapo 37 · BO" },
+    { id: "G4-q21", n: 2, q: "Comment une population peut-elle devenir une nouvelle espèce ?",
+      bonne: "Isolée des autres, elle se différencie génétiquement jusqu'à un isolement reproducteur",
+      faux: ["Par une seule mutation, qui la rend aussitôt incapable de se croiser avec les autres", "En se reproduisant beaucoup plus vite que les autres populations de l'espèce", "En recevant de nombreux migrants venus d'autres populations de l'espèce"],
+      expl: "Après l'arrêt des échanges de gènes, la sélection naturelle et la dérive différencient la population génération après génération. Quand cette différenciation aboutit à un isolement reproducteur, on la considère comme une nouvelle espèce. Les migrations, au contraire, homogénéisent les populations.",
+      notion: "Spéciation", src: "Cours, diapo 41 · BO" },
+    { id: "G4-q22", n: 2, q: "Pourquoi dit-on qu'une espèce est un ensemble hétérogène de populations ?",
+      bonne: "Ses populations diffèrent génétiquement et évoluent en permanence",
+      faux: ["Ses populations ont toutes exactement les mêmes fréquences alléliques", "Ses populations sont formées d'individus d'espèces différentes", "Ses populations ne peuvent jamais se reproduire entre elles"],
+      expl: "Chaque population évolue sous l'effet de la sélection et de la dérive, dans un environnement qui change : les populations d'une même espèce diffèrent donc génétiquement, tout en restant interfécondes.",
+      notion: "Notion d'espèce", src: "Cours, diapo 41 · BO" },
+    { id: "G4-q23", n: 2, fig: {id:"G4-f02", letters:{4:"I"}, show:[1,2,3]}, q: "Sur ce schéma, que représente l'étape repérée par la lettre I ?",
+      bonne: "Un isolement reproducteur : plus de descendance fertile entre elles",
+      faux: ["Une barrière géographique : les deux populations ne se rencontrent plus", "Une migration : les deux populations échangent de nouveau des gènes", "Un effet fondateur : un petit groupe quitte la population d'origine"],
+      expl: "À cette étape, la barrière a disparu et les populations se rencontrent, mais elles ne se reproduisent plus entre elles avec succès (croix) : c'est l'isolement reproducteur. Elles forment alors deux espèces.",
+      notion: "Spéciation", src: "Cours, diapos 32 et 41", verif: "Schéma original (G4-f02) : à valider." },
+
+    { id: "G4-q24", n: 3, q: "Dans une population à l'équilibre de Hardy-Weinberg, la fréquence p de l'allèle M est 0,7. Quelle est la fréquence des hétérozygotes (M//b) ?",
+      bonne: "0,42", faux: ["0,21", "0,49", "0,09"],
+      expl: "q = 1 − 0,7 = 0,3 et f(M//b) = 2pq = 2 × 0,7 × 0,3 = 0,42. 0,21 oublie le facteur 2 ; 0,49 est p² et 0,09 est q².",
+      notion: "Calculs de Hardy-Weinberg", src: "Cours, diapos 8 et 9" },
+    { id: "G4-q25", n: 3, q: "Dans une population à l'équilibre de Hardy-Weinberg, 16 % des individus ont les yeux bleus (allèle b récessif). Quelle est la fréquence q de l'allèle b ?",
+      bonne: "0,4", faux: ["0,16", "0,08", "0,84"],
+      expl: "Les individus aux yeux bleus sont (b//b) : q² = 0,16, donc q = √0,16 = 0,4. 0,16 est q², 0,08 vient d'une division par 2 au lieu d'une racine carrée, et 0,84 est la proportion d'yeux marron.",
+      notion: "Calculs de Hardy-Weinberg", src: "Cours, diapos 8 et 10" },
+    { id: "G4-q26", n: 3, q: "Un échantillon de 100 individus compte 36 (A//A), 48 (A//a) et 16 (a//a). Quelle est la fréquence de l'allèle A ?",
+      bonne: "0,6", faux: ["0,36", "0,84", "0,48"],
+      expl: "f(A) = [n(A//A) + ½ n(A//a)] / N = (36 + 24) / 100 = 0,6. 0,36 ne compte que les homozygotes, 0,84 compte tous les porteurs de A, et 0,48 est la fréquence des hétérozygotes.",
+      notion: "Calculs de Hardy-Weinberg", src: "Cours, diapos 6 et 7" },
+    { id: "G4-q27", n: 3, q: "Chez les lamiers, on observe 4 individus (166//166), 1 (166//169) et 34 (169//169). Selon Hardy-Weinberg, on en attendrait environ 0,5, 8 et 30. Quelle conclusion est juste ?",
+      bonne: "Il y a un déficit d'hétérozygotes : la population n'est pas à l'équilibre",
+      faux: ["Il y a un excès d'hétérozygotes : la population n'est pas à l'équilibre", "La population est à l'équilibre, car l'effectif total est le même", "On ne peut rien conclure, car les deux allèles sont trop rares"],
+      expl: "On observe 1 hétérozygote au lieu des 8 attendus, et plus d'homozygotes que prévu : la population ne suit pas la structure de Hardy-Weinberg. Ici, l'autofécondation de certaines fleurs empêche la panmixie.",
+      notion: "Écarts à l'équilibre", src: "Cours, diapos 15 et 17" },
+    { id: "G4-q28", n: 3, q: "Chez des moustiques, on observe 66 (AceR//AceR), 130 (AceR//AceS) et 220 (AceS//AceS). Selon Hardy-Weinberg, on en attendrait 40, 178 et 198. Quel écart observe-t-on ?",
+      bonne: "Un déficit d'hétérozygotes et un excès des deux types d'homozygotes",
+      faux: ["Un excès d'hétérozygotes et un déficit des deux types d'homozygotes", "Un déficit d'homozygotes (AceS//AceS) et un excès de (AceR//AceR)", "Aucun écart notable : la population est à l'équilibre"],
+      expl: "On observe 130 hétérozygotes au lieu de 178 (déficit), et plus d'homozygotes que prévu : 66 au lieu de 40 pour (AceR//AceR), 220 au lieu de 198 pour (AceS//AceS). La population n'est pas à l'équilibre de Hardy-Weinberg.",
+      notion: "Écarts à l'équilibre", src: "Cours, diapos 15 et 16" },
+    { id: "G4-q29", n: 3, q: "La phénylcétonurie, maladie autosomique récessive, touche un nouveau-né sur 17 000. En supposant la population à l'équilibre, quelle est environ la proportion de porteurs sains ?",
+      bonne: "Environ 1,5 %, soit 1 personne sur 66", faux: ["Environ 0,006 %, soit 1 personne sur 17 000", "Environ 0,8 %, soit 1 personne sur 130", "Environ 50 %, soit 1 personne sur 2"],
+      expl: "q² = 1/17 000, donc q = √(1/17 000) ≈ 0,0077 et p ≈ 0,9923. Fréquence des hétérozygotes : 2pq ≈ 2 × 0,9923 × 0,0077 ≈ 0,015, soit 1,5 %. 0,8 % correspond à q, et 1/17 000 à la fréquence des malades.",
+      notion: "Calculs de Hardy-Weinberg", src: "Cours, diapos 11 à 13" },
+    { id: "G4-q30", n: 3, q: "Chloé, dont le frère est atteint de phénylcétonurie (parents sains), a un enfant avec Maxime, sans antécédent familial, porteur avec une probabilité de 0,015. Quel est environ le risque que l'enfant soit atteint ?",
+      bonne: "2/3 × 0,015 × 1/4, soit environ 0,25 %", faux: ["0,015 × 1/4, soit environ 0,38 %", "2/3 × 0,015, soit environ 1 %", "2/3 × 1/4, soit environ 17 %"],
+      expl: "Chloé, saine, est porteuse avec une probabilité de 2/3 (ses parents sont porteurs). Maxime l'est avec une probabilité 2pq ≈ 0,015. S'ils le sont tous deux, le risque est de 1/4. On multiplie : 2/3 × 0,015 × 1/4 ≈ 0,0025, soit environ 0,25 %.",
+      notion: "Calculs de Hardy-Weinberg", src: "Cours, diapos 11 à 14" },
+    { id: "G4-q31", n: 3, q: "La porphyrie variegata touche 1 personne sur 100 000 aux Pays-Bas, mais environ 1 sur 100 chez les Afrikaners, descendants de 800 colons hollandais, dont un couple porteur. Comment l'expliquer ?",
+      bonne: "Par un effet fondateur : le petit groupe de colons portait l'allèle à une fréquence élevée",
+      faux: ["Par une sélection naturelle favorable aux porteurs de la maladie en Afrique du Sud", "Par de nombreuses mutations nouvelles apparues chez les descendants des 800 colons hollandais", "Par des migrations régulières et nombreuses entre les Pays-Bas et l'Afrique du Sud"],
+      expl: "Parmi 800 colons, un seul couple porteur suffisait à donner à l'allèle une fréquence bien plus élevée qu'aux Pays-Bas. La population s'étant ensuite agrandie à partir de ce petit groupe, cette fréquence élevée s'est maintenue : c'est un effet fondateur, une forme de dérive génétique.",
+      notion: "Dérive génétique", src: "Cours, diapo 29" },
+    { id: "G4-q32", n: 3, q: "Les éléphants d'Afrique de forêt et de savane diffèrent par leur morphologie et leur reproduction, et le séquençage montre qu'ils n'échangent plus de gènes depuis au moins 500 000 ans. Que peut-on conclure ?",
+      bonne: "Ce sont deux espèces distinctes, isolées génétiquement l'une de l'autre",
+      faux: ["C'est une seule espèce, puisqu'ils vivent sur le même continent africain", "C'est une seule espèce, car ils se ressemblent beaucoup", "On ne peut rien conclure sans avoir observé leurs accouplements"],
+      expl: "Une absence d'échanges de gènes depuis des centaines de milliers d'années montre que les deux populations sont isolées génétiquement : ce sont deux espèces. Le séquençage permet justement de conclure sans observer les accouplements. Depuis 2021, l'UICN les évalue d'ailleurs comme deux espèces distinctes.",
+      notion: "Notion d'espèce", src: "Cours, diapos 35 à 38" },
+    { id: "G4-q33", n: 3, q: "Le grizzly et l'ours polaire sont considérés comme deux espèces. Pourtant, l'ADN a confirmé l'existence d'hybrides sauvages, dont une femelle hybride qui a eu un petit. Que montre ce cas ?",
+      bonne: "La limite entre espèces n'est pas toujours nette : des gènes peuvent encore passer",
+      faux: ["Le grizzly et l'ours polaire ne forment en réalité qu'une seule et même population", "Les hybrides prouvent que la définition de l'espèce ne sert absolument à rien", "Les hybrides entre deux espèces sont toujours fertiles"],
+      expl: "Une femelle hybride fertile montre que des gènes peuvent encore passer d'une espèce à l'autre. Les deux espèces restent distinctes (milieux, morphologie, physiologie), mais cette séparation n'est pas absolue : la notion d'espèce a des limites.",
+      notion: "Notion d'espèce", src: "Cours, diapos 35, 36 et 39",
+      verif: "Votre diapo 39 dit que les hybrides ne sont « pas vérifiés » et qu'on ne sait pas s'ils sont fertiles : des hybrides sauvages ont été confirmés par l'ADN en 2006, et un hybride de deuxième génération (mère hybride) en 2010." },
+
+    { id: "G4-q34", n: 2, q: "Un élève demande : « Si l'Homme descend du singe, pourquoi reste-t-il des singes ? » Quelle réponse est juste ?",
+      bonne: "L'Homme et le chimpanzé ont un ancêtre commun ; l'Homme ne descend d'aucun singe actuel",
+      faux: ["L'Homme descend bien du chimpanzé, mais certains chimpanzés n'ont pas encore assez évolué", "L'Homme n'a aucun lien de parenté avec les autres primates actuels", "Les singes actuels sont des espèces qui ont cessé d'évoluer depuis longtemps"],
+      expl: "D'après l'arbre des primates, l'Homme et le chimpanzé sont deux espèces actuelles issues d'un ancêtre commun, qui n'était ni un Homme ni un chimpanzé. Toutes les espèces actuelles ont évolué depuis cet ancêtre.",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapo 8" },
+    { id: "G4-q35", n: 2, q: "On présente souvent le cœlacanthe comme un « fossile vivant ». Pourquoi cette expression est-elle trompeuse ?",
+      bonne: "Le cœlacanthe actuel a lui aussi évolué : il n'est pas identique aux espèces fossiles",
+      faux: ["Le cœlacanthe actuel est identique à ses ancêtres d'il y a 150 millions d'années", "Les cœlacanthes ont tous disparu depuis la fin du Jurassique", "Un fossile ne peut jamais ressembler à une espèce actuelle"],
+      expl: "Le cœlacanthe actuel ressemble à des espèces fossiles, mais c'est une espèce différente, qui a évolué comme toutes les autres. Aucune espèce actuelle n'a cessé d'évoluer.",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapo 3" },
+    { id: "G4-q36", n: 2, q: "L'évolution est-elle une marche vers le progrès et la complexité ?",
+      bonne: "Non : l'évolution n'a pas de but, et des êtres simples comme les bactéries prospèrent",
+      faux: ["Oui : chaque espèce devient forcément plus complexe que son espèce ancestrale", "Oui : l'espèce humaine est le but et l'aboutissement de toute l'évolution du vivant", "Non : l'évolution rend les espèces de plus en plus simples au fil du temps"],
+      expl: "L'évolution résulte de mécanismes sans intention (mutations, sélection, dérive). Elle peut conduire à plus ou moins de complexité selon les lignées : les bactéries, très simples, sont présentes partout, jusque dans les sources chaudes.",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapos 2, 4 et 7" },
+    { id: "G4-q37", n: 2, q: "« L'évolution, c'est la loi du plus fort. » Quelle correction est juste ?",
+      bonne: "Sont favorisés ceux qui laissent le plus de descendants, pas forcément les plus forts",
+      faux: ["Seuls les individus les plus forts physiquement survivent et ont des descendants", "Les espèces les plus grosses finissent toujours par remplacer toutes les autres espèces", "Le plus fort est celui dont le génome ne subit jamais aucune mutation"],
+      expl: "La sélection naturelle favorise les individus qui survivent et se reproduisent le mieux dans un milieu donné. Selon le milieu, cela peut être un petit, un discret ou un individu qui coopère, pas forcément le plus fort.",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapo 5 · Cours, diapos 22 à 25" },
+    { id: "G4-q38", n: 2, q: "Qu'est-ce qui distingue un arbre phylogénétique d'un arbre généalogique ?",
+      bonne: "Il relie des espèces par des ancêtres communs, et non des individus par filiation",
+      faux: ["Il indique précisément qui sont les parents de chacun des individus représentés", "Il place les espèces les plus évoluées en haut, et les plus primitives en bas", "Il ne concerne que les espèces disparues, connues uniquement par leurs fossiles"],
+      expl: "Un arbre généalogique relie des individus connus par leurs liens de filiation. Un arbre phylogénétique représente des relations de parenté entre espèces : chaque nœud est un ancêtre commun hypothétique, et aucune espèce n'y est « plus évoluée ».",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapos 6 et 8" },
+    { id: "G4-q39", n: 2, q: "« L'évolution n'est qu'une théorie. » Quel est le sens du mot « théorie » en sciences ?",
+      bonne: "Un ensemble organisé de connaissances, appuyé sur des faits, qui explique et prévoit",
+      faux: ["Une simple supposition, que personne n'a encore jamais pu vérifier par l'expérience", "Une opinion personnelle, à laquelle chacun choisit librement de croire ou non", "Une idée ancienne, que les scientifiques ont abandonnée depuis longtemps"],
+      expl: "En sciences, une théorie est une construction méthodique et organisée, qui rassemble des connaissances en système et s'appuie sur de très nombreuses observations. Ce n'est pas une opinion à laquelle on « croit » ou non.",
+      notion: "Idées reçues sur l'évolution", src: "Intervention « Idées reçues », diapos 10 et 11" }
+  ],
+  cartes: [
+    { id: "G4-c01", t: "Définition", q: "Qu'est-ce qu'une population ?", a: "Des individus d'une espèce qui se reproduisent entre eux.", plus: "Ils occupent un même territoire.", src: "Cours, diapo 2" },
+    { id: "G4-c02", t: "Modèle", q: "Que prévoit le modèle de Hardy-Weinberg ?", a: "Des fréquences alléliques stables d'une génération à l'autre.", plus: "Fréquences génotypiques : p², 2pq et q².", src: "Cours, diapo 5 · BO" },
+    { id: "G4-c03", t: "Conditions", q: "Quelles sont les cinq conditions de Hardy-Weinberg ?", a: "Panmixie, ni mutation, ni sélection, ni migration, grande taille.", plus: "Elles ne sont jamais toutes réunies dans la nature.", src: "Cours, diapos 4 et 27" },
+    { id: "G4-c04", t: "Méthode", q: "Comment calculer la fréquence d'un allèle ?", a: "f(A) = [n(A//A) + ½ n(A//a)] / N.", plus: "N : effectif total de l'échantillon.", src: "Cours, diapo 7" },
+    { id: "G4-c05", t: "Méthode", q: "Comment tester l'équilibre de Hardy-Weinberg ?", a: "Comparer effectifs observés et effectifs attendus.", plus: "Attendus : p²N, 2pqN et q²N.", src: "Cours, diapo 7" },
+    { id: "G4-c06", t: "Définition", q: "Qu'est-ce que la dérive génétique ?", a: "Une variation aléatoire des fréquences alléliques.", plus: "Forte dans les petites populations.", src: "Cours, diapos 27 et 30 · BO" },
+    { id: "G4-c07", t: "Définition", q: "Qu'est-ce que l'effet fondateur ?", a: "Un petit groupe isolé emporte un échantillon d'allèles.", plus: "Ex : porphyrie chez les Afrikaners.", src: "Cours, diapo 29" },
+    { id: "G4-c08", t: "Comparaison", q: "Sélection naturelle ou sexuelle : quelle différence ?", a: "Naturelle : la survie ; sexuelle : l'accès aux partenaires.", plus: "Ex : drosophiles vg ; martins-pêcheurs blancs.", src: "Cours, diapos 22 à 25" },
+    { id: "G4-c09", t: "Définition", q: "Qu'est-ce qu'une espèce, selon le critère biologique ?", a: "Des individus interféconds, à descendance fertile.", plus: "Critère souvent impossible à vérifier sur le terrain.", src: "Cours, diapos 32 et 37" },
+    { id: "G4-c10", t: "Méthode", q: "Comment trancher si l'interfécondité est inconnue ?", a: "En séquençant et en comparant l'ADN.", plus: "On voit si les populations échangent encore des gènes.", src: "Cours, diapo 37 · BO" },
+    { id: "G4-c11", t: "Mécanisme", q: "Comment se forme une nouvelle espèce ?", a: "Par différenciation génétique jusqu'à l'isolement reproducteur.", plus: "Après l'arrêt des échanges de gènes entre populations.", src: "Cours, diapo 41 · BO" },
+    { id: "G4-c12", t: "Idée reçue", q: "L'Homme descend-il du singe ?", a: "Non : il partage un ancêtre commun avec le chimpanzé.", plus: "Aucune espèce actuelle ne descend d'une autre espèce actuelle.", src: "Intervention « Idées reçues », diapo 8" },
+    { id: "G4-c13", t: "Schéma", fig: "G4-f01", q: "Complète le tableau de Hardy-Weinberg.", a: "Gamètes A (p) et a (q) ; génotypes p², 2pq et q².", src: "Schéma original d'après votre diapo 6" },
+    { id: "G4-c14", t: "Schéma", fig: "G4-f02", q: "Légende la formation d'une nouvelle espèce.", a: "Barrière, différenciation génétique, isolement reproducteur : deux espèces.", src: "Schéma original · Cours, diapos 32 et 41" }
+  ]
+});
 
 /* ---------- Stockage local (sans compte) ---------- */
 const KEY="svt_rev_v1";
