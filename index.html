@@ -109,6 +109,13 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 .fig .pA{fill:#3b6fd8} .fig .pB{fill:#e08a2e}
 .fig .barr{fill:none;stroke:#2a8fd4;stroke-width:9;stroke-linecap:round}
 .fig .nox{stroke:#e04848;stroke-width:4;stroke-linecap:round}
+.fig .thal{fill:none;stroke:#c9a227;stroke-width:2.5}
+.fig .algF{fill:rgba(46,160,67,.25);stroke:#2e7d32;stroke-width:1.6}
+.fig .funF{fill:rgba(214,51,132,.18);stroke:#a0306a;stroke-width:1.6}
+.fig .bacF{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.fig .supF{fill:rgba(160,110,50,.22);stroke:#8a6a3a;stroke-width:1.4}
+.fig .arM{stroke:#a0622a;stroke-width:2.4}
+.fig .arE{stroke:#2a7fd4;stroke-width:2.4}
 .fig .cov rect{fill:var(--pri)} .fig .cov text{fill:var(--pri-ink);font-weight:800}
 .fz{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none} .fz .fl{visibility:hidden} .fz.on .fl{visibility:visible} .fz.on .cov{display:none}
 .fig .let circle{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2} .fig .let text{fill:var(--warn);font-weight:800}
@@ -1232,6 +1239,197 @@ CHAPITRES.push({
     { id: "G4-c14", t: "Schéma", fig: "G4-f02", q: "Légende la formation d'une nouvelle espèce.", a: "Barrière, différenciation génétique, isolement reproducteur : deux espèces.", src: "Schéma original · Cours, diapos 32 et 41" }
   ]
 });
+CHAPITRES.push({
+  id: "G5",
+  court: "Ch. 5 · Diversification non génétique",
+  titre: "Génétique et évolution · Chapitre 5 : La diversification non génétique du vivant",
+  /* Schémas : figures dessinées (SVG), schémas à dessiner */
+  figs: {
+    "G5-f01": { titre: "Schéma fonctionnel de la symbiose lichénique", vb: "0 0 400 462",
+      labels: {1:"Algue verte", 2:"Champignon", 3:"Matière organique", 4:"Eau, sels minéraux", 5:"Photosynthèse", 6:"Bactéries associées"},
+      draw: (L,A,H)=>{
+        let s=H.t(46,22,"Lumière")+H.t(122,22,"CO₂")+H.t(306,22,"Eau, sels minéraux")+H.t(306,40,"(pluie, rosée)");
+        s+=A([46,30],[72,132],0)+A([122,30],[104,132],0)+A([306,48],[306,126],0);
+        s+=`<rect class="thal" x="14" y="66" width="372" height="290" rx="14"/>`+H.t(200,88,"LICHEN (thalle)");
+        s+=`<ellipse class="algF" cx="92" cy="180" rx="68" ry="50"/><ellipse class="funF" cx="300" cy="180" rx="84" ry="50"/>`;
+        s+=L(1,92,170)+L(5,92,198)+L(2,300,164)+H.t(300,188,"construit le thalle")+H.t(300,208,"pariétine : anti-UV");
+        s+=`<line class="arM" x1="160" y1="166" x2="208" y2="166" marker-end="url(#ah)"/><line class="arE" x1="214" y1="196" x2="166" y2="196" marker-end="url(#ah)"/>`;
+        s+=L(3,187,118)+L(4,187,252);
+        s+=`<rect class="bacF" x="40" y="264" width="320" height="40" rx="8"/>`+L(6,200,290);
+        s+=H.t(200,336,"Propres au lichen : thalle en couches, apothécies");
+        s+=`<rect class="supF" x="24" y="384" width="352" height="40" rx="8"/>`+H.t(200,409,"Support (écorce, roche, béton)");
+        s+=A([200,382],[200,358],0);
+        s+=H.t(200,452,"Un phénotype nouveau, sans modification des génomes");
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "G5-s01", fig: "G5-f01", titre: "Schéma fonctionnel du lichen",
+      consigne: "Construis un schéma fonctionnel de la symbiose lichénique : indique les partenaires, leurs échanges et les capacités nouvelles acquises grâce à l'association.",
+      criteres: ["Les partenaires : un champignon, une algue verte et des bactéries associées", "La photosynthèse de l'algue (lumière, CO₂)", "Les échanges : matière organique de l'algue vers le champignon ; eau et sels minéraux vers l'algue", "Le rôle du champignon : il construit le thalle et produit la pariétine (protection contre les UV)", "Les caractères propres au lichen (thalle organisé, apothécies)", "Un titre et des flèches orientées et légendées"],
+      src: "Cours, diapos 5 à 9" }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "G5-q01", n: 1, q: "De quels partenaires un lichen comme Xanthoria parietina est-il formé ?",
+      bonne: "D'un champignon, d'une algue verte et de bactéries", faux: ["D'une algue verte seule, qui forme un thalle", "D'un champignon et d'une plante à fleurs", "D'une mousse, d'un champignon et d'un petit insecte"],
+      expl: "Le lichen Xanthoria parietina est une association symbiotique entre un champignon, une algue verte (Trebouxia) et de nombreuses bactéries. Le séquençage de son ADN a révélé 168 génomes, dont 157 bactériens.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 6 à 9" },
+    { id: "G5-q02", n: 1, q: "Dans le lichen, quel partenaire réalise la photosynthèse ?",
+      bonne: "L'algue verte (Trebouxia)", faux: ["Le champignon", "Les bactéries associées", "Le support (écorce ou roche)"],
+      expl: "L'algue verte réalise la photosynthèse grâce à la lumière et au CO₂ : elle produit de la matière organique, dont une partie est cédée au champignon. Le champignon est hétérotrophe.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 5 et 8" },
+    { id: "G5-q03", n: 1, q: "Qu'est-ce qu'une symbiose ?",
+      bonne: "Une association durable entre espèces différentes, bénéfique aux deux",
+      faux: ["Une association où un partenaire exploite l'autre, à son détriment", "Le transfert d'un gène d'une espèce vers le génome d'une autre espèce", "Une association durable entre des individus d'une même espèce"],
+      expl: "Une symbiose associe durablement des êtres vivants d'espèces différentes, avec un bénéfice réciproque. Si un partenaire exploite l'autre à son détriment, c'est du parasitisme. Le passage d'un gène dans un génome est un transfert horizontal.",
+      notion: "Symbioses", src: "Cours, diapos 3, 9 et 14" },
+    { id: "G5-q04", n: 1, q: "Qu'est-ce qu'une mycorhize ?",
+      bonne: "Une association entre les racines d'une plante et un champignon",
+      faux: ["Une association entre une algue verte et un champignon filamenteux", "Une association entre un polype de corail et une algue", "Une maladie des racines provoquée par un champignon parasite"],
+      expl: "Une mycorhize est une structure mixte qui associe les racines d'une plante et les filaments d'un champignon, vivant en symbiose. L'association algue + champignon est un lichen.",
+      notion: "Autres symbioses", src: "Cours, diapos 11 et 12" },
+    { id: "G5-q05", n: 1, q: "Chez les coraux, quel partenaire vit dans les cellules du polype et réalise la photosynthèse ?",
+      bonne: "Une algue unicellulaire, la zooxanthelle", faux: ["Un champignon filamenteux", "Une bactérie du tube digestif", "Une petite proie capturée par les tentacules"],
+      expl: "Les coraux sont formés d'une association symbiotique entre un animal, le polype, et une algue unicellulaire, la zooxanthelle, qui vit dans ses cellules et réalise la photosynthèse.",
+      notion: "Autres symbioses", src: "Cours, diapo 13" },
+    { id: "G5-q06", n: 1, q: "Que désigne le phénotype étendu ?",
+      bonne: "Les effets des gènes d'un individu au-delà de son corps, comme ses constructions",
+      faux: ["L'ensemble des caractères visibles du corps de l'individu, et eux seuls", "Les caractères d'un individu qui ne dépendent d'aucun de ses gènes", "Le phénotype d'un individu une fois qu'il est devenu adulte"],
+      expl: "Selon le concept de phénotype étendu, le phénotype inclut aussi les comportements d'un individu et leurs effets sur son environnement : termitière, toile d'araignée, fourreau de phrygane, barrage du castor.",
+      notion: "Phénotype étendu", src: "Cours, diapos 15 à 20 · BO" },
+    { id: "G5-q07", n: 1, q: "Quel biologiste a proposé, en 1982, le concept de phénotype étendu ?",
+      bonne: "Richard Dawkins", faux: ["Charles Darwin", "Gregor Mendel", "Ernst Mayr (1942)"],
+      expl: "Richard Dawkins a exposé le concept de phénotype étendu en 1982, dans un ouvrage du même nom. Darwin a proposé la sélection naturelle, Mendel les lois de l'hérédité et Mayr la définition biologique de l'espèce.",
+      notion: "Phénotype étendu", src: "Cours, diapos 17 et 20" },
+    { id: "G5-q08", n: 1, q: "Qu'appelle-t-on l'évolution culturelle ?",
+      bonne: "L'évolution de comportements transmis par apprentissage, sans l'ADN",
+      faux: ["L'évolution des génomes d'une population sous l'effet de la sélection", "La transmission de gènes entre espèces différentes par des virus", "L'évolution du phénotype d'une espèce sous l'effet de mutations"],
+      expl: "Des comportements acquis par apprentissage se transmettent entre contemporains et de génération en génération, sans passer par l'ADN. Ils évoluent : de nouveaux traits apparaissent, sont sélectionnés, contre-sélectionnés ou perdus par hasard.",
+      notion: "Évolution culturelle", src: "Cours, diapo 26 · BO" },
+    { id: "G5-q09", n: 1, q: "Qu'est-ce qu'un dialecte chez une espèce d'oiseau ?",
+      bonne: "Une variante régionale du chant typique de l'espèce", faux: ["Le cri d'alarme commun à toutes les espèces d'oiseaux", "Un chant entièrement différent pour chaque individu", "Le chant d'une espèce proche, imité par erreur"],
+      expl: "Chaque espèce a un chant typique, dont il existe des variations selon les régions : ce sont des dialectes, comme chez l'étourneau sansonnet en Europe.",
+      notion: "Évolution culturelle", src: "Cours, diapo 21" },
+    { id: "G5-q10", n: 1, q: "D'où viennent les matériaux du fourreau de la larve de phrygane ?",
+      bonne: "Du milieu (graviers, fragments végétaux), liés par ses sécrétions",
+      faux: ["Ils sont entièrement fabriqués par l'organisme même de la larve", "Ils proviennent d'une algue qui vit en symbiose avec la larve dans l'eau", "Ils sont apportés à la larve par les adultes de la colonie"],
+      expl: "La larve sécrète une substance qui lie de petits éléments prélevés dans son environnement : fragments végétaux, coquilles, graviers. Le fourreau, construit avec des matériaux du milieu, fait partie de son phénotype étendu.",
+      notion: "Phénotype étendu", src: "Cours, diapo 18" },
+
+    { id: "G5-q11", n: 2, q: "Pourquoi dit-on que le lichen est « plus que la somme de ses partenaires » ?",
+      bonne: "Il a des caractères, comme un thalle organisé, absents chez chaque partenaire",
+      faux: ["Il contient plus de gènes que ses partenaires réunis, grâce à des mutations", "Il est beaucoup plus grand que chacun de ses partenaires pris séparément", "Il se reproduit plus vite que l'algue et le champignon lorsqu'ils vivent seuls"],
+      expl: "Le thalle organisé en couches et les apothécies n'existent que dans le lichen : ni l'algue ni le champignon ne les forment seuls. L'association crée un phénotype nouveau, sans modification des génomes.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 8 et 9" },
+    { id: "G5-q12", n: 2, q: "Pourquoi l'association lichénique est-elle qualifiée de non héréditaire ?",
+      bonne: "L'algue et le champignon se dispersent séparément et se réassocient à chaque génération",
+      faux: ["Le lichen ne se reproduit jamais et peut donc vivre indéfiniment", "Les gènes du champignon sont transmis à l'algue à chaque nouvelle génération de lichen", "Le lichen transmet son thalle complet, déjà formé, à tous ses descendants"],
+      expl: "L'algue et le champignon ne sont pas transmis ensemble : chaque nouveau lichen naît de la rencontre des partenaires. L'association n'est pas inscrite dans un génome, elle doit être reconstituée à chaque génération.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 8 (notes) et 9" },
+    { id: "G5-q13", n: 2, q: "En quoi les lichens illustrent-ils une diversification du vivant sans modification du génome ?",
+      bonne: "Un phénotype nouveau naît de l'association, sans modification des génomes",
+      faux: ["L'algue a intégré le génome du champignon par transfert horizontal", "Les deux partenaires ont muté pour pouvoir vivre ensemble durablement", "Le lichen possède un génome unique, issu de la fusion des deux partenaires"],
+      expl: "Le phénotype du lichen ne reflète pas l'expression du génome d'un seul être vivant : il résulte de l'association. Les génomes des partenaires ne sont pas modifiés ; c'est leur expression qui change.",
+      notion: "Symbiose lichénique", src: "Cours, diapo 9 · BO" },
+    { id: "G5-q14", n: 2, q: "Dans le lichen, qu'apporte l'algue au champignon ?",
+      bonne: "De la matière organique issue de sa photosynthèse",
+      faux: ["De l'eau et des sels minéraux puisés dans le support", "Une protection contre les UV grâce à la pariétine", "Les gènes de la pariétine, par transfert horizontal"],
+      expl: "L'algue cède au champignon une part de la matière organique produite par sa photosynthèse (des polyols comme le ribitol). L'eau, les sels minéraux et la protection contre les UV (pariétine) viennent du champignon.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 8 et 9" },
+    { id: "G5-q15", n: 2, q: "Dans le lichen, qu'apporte le champignon à l'algue ?",
+      bonne: "Eau et sels minéraux, un abri (le thalle) et une protection anti-UV",
+      faux: ["De la matière organique produite par sa propre photosynthèse", "La lumière nécessaire à la photosynthèse de l'algue, qu'il capte", "Les gènes qui permettent à l'algue de réaliser sa photosynthèse en plein soleil"],
+      expl: "Le champignon construit le thalle, retient l'eau et les sels minéraux et produit la pariétine, un pigment jaune qui protège des UV. Il n'est pas photosynthétique.",
+      notion: "Symbiose lichénique", src: "Cours, diapo 8" },
+    { id: "G5-q16", n: 2, q: "Certains termites digèrent la cellulose grâce à des micro-organismes de leur tube digestif ; un nématode grâce à un gène de cellulase reçu d'une bactérie. Quelle affirmation est juste ?",
+      bonne: "Les termites illustrent une symbiose, le nématode un transfert horizontal de gène",
+      faux: ["Les termites illustrent un transfert horizontal de gène, le nématode une symbiose", "Les deux cas illustrent un transfert horizontal de gène", "Les deux cas illustrent une symbiose entre deux partenaires"],
+      expl: "Chez les termites, la capacité vient de partenaires hébergés (symbiose) : leur génome n'est pas modifié. Chez le nématode, le gène de la cellulase est intégré à son propre génome : c'est un transfert horizontal. Remarque : les termites possèdent aussi leurs propres gènes de cellulase ; les micro-organismes en renforcent l'action chez certaines espèces.",
+      notion: "Symbiose ou transfert horizontal", src: "Cours, diapo 14" },
+    { id: "G5-q17", n: 2, q: "Pourquoi la termitière fait-elle partie du phénotype étendu des termites ?",
+      bonne: "C'est une construction issue de comportements liés aux gènes, qui modifie le milieu",
+      faux: ["Elle est fabriquée uniquement avec des matériaux produits par les termites", "Elle se forme naturellement dans le sol, sans aucune intervention des termites", "Elle est construite par une autre espèce vivant en symbiose avec les termites"],
+      expl: "Les termites construisent la termitière grâce à des comportements qui résultent de l'expression de leurs gènes, à partir de matériaux surtout prélevés dans le milieu. Cette construction modifie leur biotope : elle appartient à leur phénotype étendu.",
+      notion: "Phénotype étendu", src: "Cours, diapos 18 et 20" },
+    { id: "G5-q18", n: 2, q: "Comment un phénotype étendu peut-il être favorisé par la sélection naturelle ?",
+      bonne: "S'il donne un avantage, il favorise la transmission des allèles à son origine",
+      faux: ["Il modifie directement les gènes des descendants de l'individu qui le porte", "Il se transmet uniquement par apprentissage, sans aucun lien avec les gènes", "Il protège l'individu de toutes les mutations au cours de sa vie"],
+      expl: "Les constructions et comportements du phénotype étendu résultent de l'expression de gènes. S'ils procurent un avantage (protection, capture de proies), les individus qui les portent laissent plus de descendants : les allèles correspondants se répandent.",
+      notion: "Phénotype étendu", src: "Cours, diapos 17 et 20" },
+    { id: "G5-q19", n: 2, q: "Comment la guêpe Dinocampus coccinellae modifie-t-elle le comportement de la coccinelle qu'elle parasite ?",
+      bonne: "Par un virus transmis lors de la ponte, qui paralyse la coccinelle, garde du cocon",
+      faux: ["Par un gène de la guêpe, intégré dans le génome de la coccinelle par transfert", "Par apprentissage : la coccinelle imite peu à peu le comportement de la guêpe adulte", "Par une symbiose : la coccinelle et la guêpe vivent associées toute leur vie"],
+      expl: "La guêpe pond dans la coccinelle un œuf accompagné d'un virus. Le virus se multiplie dans son système nerveux et la paralyse : la coccinelle reste immobile au-dessus du cocon de la guêpe et le protège. Le phénotype étendu de la guêpe agit ainsi sur une autre espèce.",
+      notion: "Phénotype étendu", src: "Cours, diapos 19 et 20" },
+    { id: "G5-q20", n: 2, q: "Dans l'expérience sur les étourneaux, à quoi sert le groupe qui écoute le chant de sa propre région ?",
+      bonne: "De témoin, à comparer au groupe qui entend le chant d'une autre région",
+      faux: ["À prouver que les jeunes étourneaux sont incapables d'apprendre un chant", "À mesurer l'effet de la nourriture reçue sur le chant des jeunes étourneaux", "À montrer que le chant des étourneaux ne dépend que de leurs gènes"],
+      expl: "Le groupe témoin entend le chant de sa région : on compare son chant à celui du groupe test, qui entend un chant d'une autre région. Seule la différence de chant entendu sépare les deux groupes.",
+      notion: "Évolution culturelle", src: "Cours, diapos 21 et 22" },
+    { id: "G5-q21", n: 2, q: "Pourquoi l'évolution culturelle est-elle bien plus rapide que l'évolution biologique ?",
+      bonne: "Un comportement se transmet aussi entre contemporains, sans attendre les générations",
+      faux: ["Les comportements culturels provoquent de nombreuses mutations dans les génomes", "Les comportements culturels ne sont jamais soumis à la moindre sélection naturelle", "Seuls les individus adultes du groupe peuvent transmettre un comportement"],
+      expl: "Un comportement appris peut se répandre en quelques années dans un groupe, par imitation entre individus vivant en même temps, puis être transmis aux jeunes. L'évolution biologique, elle, passe par la reproduction et les générations.",
+      notion: "Évolution culturelle", src: "Cours, diapos 24 et 26 · BO" },
+    { id: "G5-q22", n: 2, q: "Comment l'évolution culturelle peut-elle orienter l'évolution biologique ?",
+      bonne: "En choisissant les plantes cultivées et ressemées, l'humanité a modifié leur génome",
+      faux: ["En inscrivant directement ses connaissances dans l'ADN de ses descendants", "En empêchant toute évolution biologique chez toutes les espèces qu'elle cultive", "En provoquant des mutations ciblées chez les plantes cultivées qui en ont besoin"],
+      expl: "En sélectionnant, génération après génération, les plantes qu'elle cultive et ressème, l'humanité a joué un rôle clé dans des modifications persistantes de leur génome. Les connaissances, elles, ne s'inscrivent pas dans l'ADN.",
+      notion: "Évolution culturelle", src: "Cours, diapo 26 · BO" },
+    { id: "G5-q23", n: 2, q: "Le champignon du lichen, cultivé seul, ne forme ni thalle ni organes de reproduction sexuée. Que peut-on en déduire ?",
+      bonne: "Ces caractères n'apparaissent qu'au contact de l'algue : ils résultent de l'association",
+      faux: ["Le champignon a perdu les gènes nécessaires lors de sa mise en culture au laboratoire", "Ces caractères sont produits par les gènes de l'algue seule, et non par le champignon", "Le champignon cultivé seul appartient en réalité à une autre espèce de champignon"],
+      expl: "Le champignon possède les mêmes gènes seul ou dans le lichen, mais il ne construit le thalle et ses organes de reproduction sexuée (apothécies) qu'au contact de l'algue. Chaque partenaire modifie le phénotype de l'autre.",
+      notion: "Symbiose lichénique", src: "Cours, diapos 8 et 9" },
+
+    { id: "G5-q24", n: 3, q: "Masse de plants avec ou sans mycorhizes : maïs 166,5 g contre 45,5 g ; blé 155,5 g contre 155,6 g. Que peut-on en conclure ?",
+      bonne: "La mycorhize favorise fortement la croissance du maïs, mais pas celle du blé",
+      faux: ["La mycorhize favorise autant la croissance du maïs que celle du blé", "La mycorhize freine nettement la croissance du blé, mais pas celle du maïs", "La mycorhize n'a aucun effet mesurable sur la croissance de ces plantes"],
+      expl: "Avec mycorhizes, le maïs est environ 3,7 fois plus lourd (166,5 / 45,5). Pour le blé, les masses sont quasi identiques (155,5 contre 155,6 g) : la mycorhize n'a pas d'effet notable sur sa croissance. L'effet dépend de l'espèce.",
+      notion: "Autres symbioses", src: "Cours, diapo 11 (document 2)" },
+    { id: "G5-q25", n: 3, q: "Un plant de carotte mycorhizé pèse 9,2 g, contre 0,07 g sans mycorhizes. Environ combien de fois plus lourd est le plant mycorhizé ?",
+      bonne: "Environ 130 fois", faux: ["Environ 13 fois", "Environ 9 fois", "Environ 1 300 fois"],
+      expl: "9,2 / 0,07 ≈ 131 : le plant mycorhizé est environ 130 fois plus lourd. Les autres valeurs viennent d'une erreur sur la virgule ou d'un calcul fait de tête trop vite.",
+      notion: "Autres symbioses", src: "Cours, diapo 11 (document 2)" },
+    { id: "G5-q26", n: 3, q: "Dans le lichen, environ 1 185 gènes du champignon sont plus actifs qu'en culture seule, dont ceux de la pariétine. Que montre ce résultat ?",
+      bonne: "L'association modifie l'expression des gènes du champignon, pas son génome",
+      faux: ["L'association a ajouté 1 185 nouveaux gènes au génome du champignon", "Le champignon a reçu ces gènes de l'algue par transfert horizontal de gènes", "Ces gènes ont muté pour devenir plus actifs dans le lichen qu'en culture"],
+      expl: "On compare l'activité des mêmes gènes chez le champignon seul et dans le lichen : c'est leur expression qui change, pas le génome. L'association modifie le phénotype sans modifier les génomes.",
+      notion: "Symbiose lichénique", src: "Cours, diapo 7" },
+    { id: "G5-q27", n: 3, q: "Des jeunes étourneaux alsaciens, élevés en écoutant le chant d'une autre région, produisent un chant proche de celui qu'ils ont entendu. Quelle conclusion est juste ?",
+      bonne: "Le chant est appris : les dialectes sont une diversité non génétique",
+      faux: ["Le chant est entièrement déterminé par les gènes de chaque oiseau", "Le chant des jeunes a muté pendant leur élevage au laboratoire", "Le chant dépend surtout de la nourriture reçue par les jeunes oiseaux"],
+      expl: "Si le chant était entièrement déterminé génétiquement, les jeunes alsaciens chanteraient comme les Alsaciens. Ils imitent le chant entendu : le dialecte est appris, c'est une diversité non génétique.",
+      notion: "Évolution culturelle", src: "Cours, diapos 22, 23 et 26" },
+    { id: "G5-q28", n: 3, q: "À Koshima, une jeune femelle macaque invente en 1956 le lavage du blé. Le comportement se répand d'abord chez les jeunes et les femelles du groupe, puis des mères à leurs petits. Que montre cette transmission ?",
+      bonne: "Une hérédité culturelle : le comportement se transmet par imitation, sans les gènes",
+      faux: ["Une mutation apparue chez la jeune femelle, puis transmise à ses descendants", "Un transfert horizontal de gènes entre les macaques adultes d'un même groupe social", "Une sélection naturelle qui a éliminé les macaques ne lavant pas le blé"],
+      expl: "Le comportement se répand en quelques années, y compris chez des individus qui ne sont pas des descendants de la femelle : il est transmis par imitation, pas par les gènes. C'est une hérédité non fondée sur l'ADN.",
+      notion: "Évolution culturelle", src: "Cours, diapos 24 et 26" },
+    { id: "G5-q29", n: 3, q: "Les cocons de guêpe gardés par une coccinelle paralysée sont beaucoup moins attaqués par les prédateurs que les cocons seuls. Quel bénéfice la guêpe en tire-t-elle ?",
+      bonne: "Sa descendance survit mieux, ce qui favorise la transmission de ses allèles",
+      faux: ["La coccinelle nourrit la larve de guêpe jusqu'à ce qu'elle devienne adulte", "La guêpe acquiert les gènes de la coccinelle par transfert horizontal", "La coccinelle transmet à la guêpe sa propre résistance aux prédateurs"],
+      expl: "Le cocon protégé par la coccinelle survit davantage : plus de guêpes atteignent l'âge adulte et se reproduisent. Ce phénotype étendu, qui agit sur une autre espèce, favorise donc la transmission des allèles de la guêpe qui en sont à l'origine.",
+      notion: "Phénotype étendu", src: "Cours, diapos 19 et 20" },
+    { id: "G5-q30", n: 3, q: "Situation fictive. Un animal digère la cellulose. On ne trouve pas de gène de cellulase dans son génome, mais son tube digestif abrite des micro-organismes qui en produisent. De quel mécanisme s'agit-il ?",
+      bonne: "Une symbiose avec des micro-organismes du tube digestif", faux: ["Un transfert horizontal du gène de la cellulase", "Une mutation de l'un de ses propres gènes digestifs", "Un apprentissage transmis par les adultes de l'espèce"],
+      expl: "Sans gène de cellulase dans son génome, l'animal ne peut pas devoir cette capacité à un transfert horizontal : il la doit aux micro-organismes qu'il héberge : c'est une symbiose.",
+      notion: "Symbiose ou transfert horizontal", src: "Cours, diapo 14" }
+  ],
+  cartes: [
+    { id: "G5-c01", t: "Définition", q: "Qu'est-ce qu'un lichen ?", a: "Une symbiose : champignon, algue verte et bactéries.", plus: "Thalle et apothécies : un phénotype nouveau.", src: "Cours, diapos 8 et 9" },
+    { id: "G5-c02", t: "Échanges", q: "Que s'échangent l'algue et le champignon du lichen ?", a: "Matière organique contre eau, sels minéraux et abri.", plus: "La pariétine du champignon protège des UV.", src: "Cours, diapo 8" },
+    { id: "G5-c03", t: "Notion", q: "En quoi une symbiose diversifie-t-elle le vivant ?", a: "Elle crée un phénotype nouveau sans modifier les génomes.", plus: "Association non héréditaire, reconstituée à chaque génération.", src: "Cours, diapo 9 · BO" },
+    { id: "G5-c04", t: "Comparaison", q: "Symbiose ou transfert horizontal : quelle différence ?", a: "Symbiose : un partenaire hébergé ; transfert : un gène intégré au génome.", plus: "Termites (symbiose) ; nématode (transfert horizontal).", src: "Cours, diapo 14" },
+    { id: "G5-c05", t: "Définition", q: "Qu'est-ce que le phénotype étendu ?", a: "Les effets des gènes au-delà de l'organisme.", plus: "Termitière, toile, barrage du castor (Dawkins, 1982).", src: "Cours, diapos 17 et 20" },
+    { id: "G5-c06", t: "Exemple", q: "Un phénotype étendu agit-il sur d'autres espèces ?", a: "Oui : la guêpe fait de la coccinelle la garde de son cocon.", plus: "Par un virus transmis lors de la ponte.", src: "Cours, diapos 19 et 20" },
+    { id: "G5-c07", t: "Mécanisme", q: "Comment l'étourneau acquiert-il le chant de sa région ?", a: "Par apprentissage, en imitant les adultes.", plus: "Les dialectes sont une diversité non génétique.", src: "Cours, diapos 21 à 26" },
+    { id: "G5-c08", t: "Définition", q: "Qu'est-ce que l'évolution culturelle ?", a: "L'évolution de comportements transmis sans l'ADN.", plus: "Ex : lavage du blé chez les macaques de Koshima.", src: "Cours, diapos 24 et 26 · BO" },
+    { id: "G5-c09", t: "Schéma", fig: "G5-f01", q: "Légende le schéma fonctionnel du lichen.", a: "Algue (photosynthèse) → matière organique → champignon ; eau et sels minéraux → algue ; bactéries associées.", src: "Schéma original d'après votre diapo 8" }
+  ]
+});
+
 
 /* ---------- Stockage local (sans compte) ---------- */
 const KEY="svt_rev_v1";
