@@ -35,7 +35,8 @@ h3{font-size:1.05rem;margin:18px 0 8px}
 .btn.sec{background:var(--pri-soft);color:var(--ink);border:1px solid var(--line)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}
+.row .opt{padding-left:10px;padding-right:6px;gap:6px}
 fieldset{border:0;margin:0 0 14px;padding:0}
 legend{font-weight:700;margin-bottom:6px;padding:0}
 .opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card);cursor:pointer}
@@ -122,6 +123,31 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 .crit{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
 .crit input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pri)}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.part{margin-bottom:6px}
+.parth{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 4px}
+.lnk{background:none;border:0;color:var(--pri);text-decoration:underline;font:inherit;font-size:.86rem;cursor:pointer;min-height:40px;padding:0}
+.fig .gc1{fill:#d8c27c} .fig .gc2{fill:#b9d08f} .fig .gc3{fill:#e9b08a} .fig .gc4{fill:#c7d5e8} .fig .gc5{fill:#ece0b8}
+.fig .gran{fill:#f19a9a;stroke:#a33;stroke-width:1.2}
+.fig .crx{fill:#7a1f1f;font-size:14px;font-weight:700}
+.fig .fault{stroke:#111;stroke-width:3}
+.fig .disc{fill:none;stroke:#5a3b00;stroke-width:2.5;stroke-dasharray:7 4}
+.fig .galet{fill:#f19a9a;stroke:#a33;stroke-width:1}
+.fig .dyke{fill:#6b4f8a}
+.fig .cadre{fill:none;stroke:var(--ink);stroke-width:1.4}
+.fig .dk{fill:#1b2a27;font-size:15px;font-weight:700}
+.fig .axe{stroke:var(--ink);stroke-width:1.6}
+.fig .cP{fill:none;stroke:#e04848;stroke-width:3} .fig .cF{fill:none;stroke:#3b6fd8;stroke-width:3}
+ .fig .cc{fill:#e9a56f;stroke:#8a4b1c;stroke-width:1} .fig .oc{fill:#3b6fd8} .fig .mag{fill:#e04848} .fig .dor{stroke:#e04848;stroke-width:3} .fig .sut{stroke:#1f8a4c;stroke-width:3}
+.fig .post{fill:#b9d08f} .fig .fan{fill:#8fb6e0} .fig .soc{fill:#f2b8b0} .fig .tri{fill:#9b7fc0} .fig .strat{stroke:#2c4a6b;stroke-width:1;fill:none}
+.fig .rad{fill:#ece0b8} .fig .bas{fill:#9aa3ad} .fig .pil{fill:#b8c0c8;stroke:#4c5560;stroke-width:1} .fig .gab{fill:#a8d08d} .fig .per{fill:#3f7d4a} .fig .crx2{fill:#24532c;font-size:14px;font-weight:700}
+.fig .brace{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fig .zsv{fill:#7cc58c;opacity:.45} .fig .zsb{fill:#5b8fe0;opacity:.4} .fig .zec{fill:#e07a6a;opacity:.4}
+.fig .tk{fill:var(--muted);font-size:12px} .fig .pt{fill:var(--ink)} .fig .gk{fill:var(--ink);font-size:13px;font-weight:700}
+.fig .arH{stroke:#8a4fc9;stroke-width:3} .fig .arS{stroke:#1f5aa8;stroke-width:3}
+ .fig .sea{fill:#5b8fe0} .fig .land{fill:#b07a4a} .fig .ice{fill:#e6f3fb;stroke:#7aa7c7;stroke-width:1.2}
+.fig .cloud ellipse{fill:#cfe3f7;stroke:#6f98c2;stroke-width:1} .fig .rain{stroke:#3b6fd8;stroke-width:2} .fig .snow{fill:#3b6fd8;font-size:16px;font-weight:700} .fig .arB{stroke:#3b6fd8;stroke-width:4}
+.fig .box{fill:var(--card);stroke:var(--ink);stroke-width:1.3} .fig .loop{fill:#e04848} .fig .loopt{fill:#fff;font-weight:700;font-size:15px}
+.fig .guide{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0}}
 </style>
 </head>
@@ -1345,7 +1371,7 @@ CHAPITRES.push({
     { id: "G5-q16", n: 2, q: "Certains termites digèrent la cellulose grâce à des micro-organismes de leur tube digestif ; un nématode grâce à un gène de cellulase reçu d'une bactérie. Quelle affirmation est juste ?",
       bonne: "Les termites illustrent une symbiose, le nématode un transfert horizontal de gène",
       faux: ["Les termites illustrent un transfert horizontal de gène, le nématode une symbiose", "Les deux cas illustrent un transfert horizontal de gène", "Les deux cas illustrent une symbiose entre deux partenaires"],
-      expl: "Chez les termites, la capacité vient de partenaires hébergés (symbiose) : leur génome n'est pas modifié. Chez le nématode, le gène de la cellulase est intégré à son propre génome : c'est un transfert horizontal. Remarque : les termites possèdent aussi leurs propres gènes de cellulase ; les micro-organismes en renforcent l'action chez certaines espèces.",
+      expl: "Chez les termites, la capacité vient de partenaires hébergés (symbiose) : leur génome n'est pas modifié. Chez le nématode, le gène de la cellulase est intégré à son propre génome : c'est un transfert horizontal. Remarque : les termites possèdent aussi leurs propres gènes de cellulase ; les micro-organismes en renforcent l'action chez certaines espèces. Vocabulaire : « termite » est un nom masculin (un termite).",
       notion: "Symbiose ou transfert horizontal", src: "Cours, diapo 14" },
     { id: "G5-q17", n: 2, q: "Pourquoi la termitière fait-elle partie du phénotype étendu des termites ?",
       bonne: "C'est une construction issue de comportements liés aux gènes, qui modifie le milieu",
@@ -1430,6 +1456,711 @@ CHAPITRES.push({
   ]
 });
 
+CHAPITRES.push({
+  id: "GEO1",
+  partie: "À la recherche du passé géologique de notre planète",
+  partieCourt: "Géologie",
+  court: "Ch. 1 · Le temps et les roches",
+  titre: "À la recherche du passé géologique de notre planète · Chapitre 1 : Le temps et les roches",
+  /* Schémas : figures dessinées (SVG), schémas à dessiner */
+  figs: {
+    "GEO1-f01": { titre: "Coupe géologique et principes de chronologie relative", vb: "0 0 400 352",
+      labels: {1:"Superposition", 2:"Recoupement", 3:"Inclusion", 4:"Discordance", 5:"Faille", 6:"Granite"},
+      draw: (L,A,H)=>{
+        const fx=y=>255+(300-y)*30/124; /* abscisse de la faille à la hauteur y */
+        const band=(cls,yt,yb,dy)=>{const L1=`0,${yt} ${fx(yt).toFixed(1)},${yt} ${fx(yb).toFixed(1)},${yb} 0,${yb}`;const R1=`${fx(yt+dy).toFixed(1)},${yt+dy} 400,${yt+dy} 400,${yb+dy} ${fx(yb+dy).toFixed(1)},${yb+dy}`;return `<polygon class="${cls}" points="${L1}"/><polygon class="${cls}" points="${R1}"/>`;};
+        let s="";
+        s+=`<polygon class="gc5" points="0,98 400,98 400,138 0,138"/>`;
+        s+=`<polygon class="gc4" points="0,138 400,138 400,196 ${fx(196).toFixed(1)},196 ${fx(178).toFixed(1)},178 0,178"/>`;
+        s+=band("gc3",178,218,18)+band("gc2",218,258,18)+band("gc1",258,300,18);
+        s+=`<rect class="gc1" x="${fx(300).toFixed(1)}" y="300" width="${(400-fx(300)).toFixed(1)}" height="18"/>`;
+        s+=`<path class="gran" d="M40,318 L40,262 Q58,206 105,196 Q150,204 168,258 L170,318 Z"/>`;
+        [[70,250],[100,230],[128,250],[90,280],[140,285],[115,300]].forEach(c=>{s+=`<text class="crx" x="${c[0]}" y="${c[1]}">+</text>`;});
+        s+=`<line class="fault" x1="${fx(318).toFixed(1)}" y1="318" x2="${fx(178).toFixed(1)}" y2="178"/>`;
+        s+=`<path class="disc" d="M0,178 L${fx(178).toFixed(1)},178 L${fx(196).toFixed(1)},196 L400,196"/>`;
+        [[120,172],[150,170],[180,173],[210,171]].forEach(c=>{s+=`<ellipse class="galet" cx="${c[0]}" cy="${c[1]}" rx="7" ry="4"/>`;});
+        s+=`<rect class="dyke" x="330" y="98" width="13" height="220"/>`;
+        s+=`<rect class="cadre" x="0" y="98" width="400" height="220"/>`;
+        const dk=(x,y,t)=>`<text class="dk" x="${x}" y="${y}">${t}</text>`;
+        s+=dk(12,124,"5")+dk(12,164,"4")+dk(12,204,"3")+dk(12,244,"2")+dk(12,286,"1");
+        s+=dk(98,304,"G")+dk((fx(250)+12).toFixed(1),254,"F")+H.t(336,90,"D");
+        s+=`<line class="ln" x1="70" y1="38" x2="40" y2="118"/><line class="ln" x1="200" y1="38" x2="165" y2="166"/><line class="ln" x1="340" y1="38" x2="338" y2="80"/>`;
+        s+=`<line class="ln" x1="110" y1="70" x2="60" y2="176"/><line class="ln" x1="290" y1="70" x2="${(fx(230)+2).toFixed(1)}" y2="230"/>`;
+        s+=L(1,70,30)+L(3,200,30)+L(2,340,30)+L(4,110,64)+L(5,290,64)+L(6,105,342);
+        return s;
+      } },
+    "GEO1-f02": { titre: "Décroissance radioactive d'un élément père", vb: "0 0 400 300",
+      labels: {1:"Élément père (P)", 2:"Élément fils (F)", 3:"T (demi-vie)", 4:"P₀/2", 5:"P₀/4"},
+      draw: (L,A,H)=>{
+        const X=t=>110+t*60, YP=t=>250-200*Math.pow(.5,t), YF=t=>250-200*(1-Math.pow(.5,t));
+        let s=`<line class="axe" x1="110" y1="252" x2="384" y2="252" marker-end="url(#ah)"/><line class="axe" x1="110" y1="252" x2="110" y2="30" marker-end="url(#ah)"/>`;
+        let p="",f="";for(let i=0;i<=45;i++){const t=i/10;p+=(i?"L":"M")+X(t).toFixed(1)+","+YP(t).toFixed(1);f+=(i?"L":"M")+X(t).toFixed(1)+","+YF(t).toFixed(1);}
+        s+=`<path class="cP" d="${p}"/><path class="cF" d="${f}"/>`;
+        s+=`<path class="guide" d="M110,150 H170 V252 M110,200 H230 V252"/>`;
+        s+=H.t(102,54,"P₀","end")+H.t(230,272,"2T")+H.t(290,272,"3T")+H.t(350,272,"4T")+H.t(384,292,"temps","end")+H.t(118,24,"quantité","start");
+        s+=L(4,102,155,"end")+L(5,102,205,"end")+L(3,170,272)+L(1,380,222,"end")+L(2,380,86,"end");
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "GEO1-s01", fig: "GEO1-f01", titre: "Les principes de chronologie relative",
+      consigne: "Dessine une coupe géologique simple qui illustre les principes de superposition, de recoupement et d'inclusion. Indique l'ordre chronologique des événements.",
+      criteres: ["Des couches superposées, la plus ancienne en bas", "Une structure qui recoupe des couches (faille, filon ou pluton) et qui leur est donc postérieure", "Des éléments inclus (galets, enclaves) plus anciens que la roche qui les contient", "Une discordance ou une surface d'érosion bien repérée", "L'ordre chronologique des événements, du plus ancien au plus récent", "Un titre et les principes nommés"],
+      src: "Cours, diapos 9 à 14 et 23 · BO" },
+    { id: "GEO1-s02", fig: "GEO1-f02", titre: "La décroissance radioactive",
+      consigne: "Trace l'évolution des quantités d'élément père et d'élément fils au cours du temps, et fais apparaître la demi-vie.",
+      criteres: ["Deux axes : quantité et temps", "Une courbe décroissante pour l'élément père (P)", "Une courbe croissante pour l'élément fils (F)", "À chaque demi-vie T, la quantité de P est divisée par deux (P₀/2, P₀/4…)", "Les courbes se croisent à t = T", "Un titre et des légendes"],
+      src: "Cours, diapos 39 et 45 · BO" }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "GEO1-q01", n: 1, q: "Que dit le principe de superposition ?",
+      bonne: "Une couche est plus récente que celle qu'elle recouvre", faux: ["Une couche est plus ancienne que celle qu'elle recouvre", "Deux couches superposées ont toujours le même âge", "Une couche a le même âge sur toute son étendue"],
+      expl: "Dans une série non déformée, une couche s'est déposée sur la précédente : elle est donc plus récente. « Une couche a le même âge sur toute son étendue » est le principe de continuité.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 9 et 23 · BO" },
+    { id: "GEO1-q02", n: 1, q: "Que dit le principe de recoupement ?",
+      bonne: "Une structure qui en recoupe une autre lui est postérieure", faux: ["Une structure qui en recoupe une autre lui est antérieure", "Deux structures qui se recoupent ont le même âge", "Une structure recoupée est toujours d'origine magmatique"],
+      expl: "Une faille, un filon ou une coulée qui recoupe des couches ou une autre structure s'est mis en place après elles : il leur est postérieur.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 10 et 23 · BO" },
+    { id: "GEO1-q03", n: 1, q: "Que dit le principe d'inclusion ?",
+      bonne: "Un élément inclus dans une roche est plus ancien qu'elle", faux: ["Un élément inclus dans une roche est plus récent qu'elle", "Un élément inclus et sa roche ont toujours le même âge", "Seuls les fossiles peuvent être inclus dans une roche"],
+      expl: "Un galet, une enclave ou un fragment de roche existait avant d'être englobé : il est plus ancien que la roche qui le contient, comme l'enclave du granite de Flamanville.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 11 et 23 · BO" },
+    { id: "GEO1-q04", n: 1, q: "Que dit le principe de continuité ?",
+      bonne: "Une couche a le même âge sur toute son étendue", faux: ["Une couche est plus récente que celle qu'elle recouvre", "Une couche se dépose toujours sans interruption", "Une couche garde la même épaisseur partout"],
+      expl: "Selon le principe de continuité, une même strate, suivie sur toute son étendue, a le même âge partout. Le premier distracteur énonce le principe de superposition.",
+      notion: "Principes de chronologie relative", src: "Cours, diapo 12" },
+    { id: "GEO1-q05", n: 1, q: "Que dit le principe d'actualisme ?",
+      bonne: "Les phénomènes géologiques passés obéissaient aux mêmes lois qu'aujourd'hui", faux: ["Les roches actuelles sont toutes plus récentes que les fossiles qu'elles renferment", "Les phénomènes géologiques passés étaient très différents de ceux d'aujourd'hui", "Seuls les événements géologiques actuels peuvent être datés par le géologue"],
+      expl: "L'actualisme postule que les processus géologiques du passé (érosion, sédimentation, volcanisme…) obéissaient aux mêmes lois que ceux observés aujourd'hui : « le présent est la clé du passé ». Leur intensité, elle, a pu varier. Idée avancée par James Hutton (fin du XVIIIᵉ siècle), puis développée par Charles Lyell.",
+      notion: "Principes de chronologie relative", src: "Cours, diapo 13 · Encyclopædia Universalis, « Actualisme et catastrophisme » ; Comptes Rendus Géoscience (Académie des sciences), 2007, article sur Lyell" },
+    { id: "GEO1-q06", n: 1, q: "Quelles caractéristiques doit présenter un fossile stratigraphique ?",
+      bonne: "Grande extension géographique, courte durée d'existence et abondance", faux: ["Grande taille, longue durée d'existence et très bonne conservation", "Répartition locale, longue durée d'existence et grande rareté", "Appartenance aux vertébrés, vivant dans des milieux marins profonds"],
+      expl: "Un bon fossile stratigraphique est présent sur une vaste zone (pour corréler des régions éloignées), a existé peu de temps (pour caractériser un intervalle court) et est abondant (pour être facilement trouvé).",
+      notion: "Biostratigraphie", src: "Cours, diapos 26 et 32 · BO" },
+    { id: "GEO1-q07", n: 1, q: "Que dit le principe d'identité paléontologique ?",
+      bonne: "Deux strates contenant la même association de fossiles ont le même âge", faux: ["Deux strates de même aspect contiennent forcément les mêmes fossiles", "Deux strates superposées contiennent toujours les mêmes espèces fossiles", "Une strate ne contient jamais qu'une seule espèce de fossile à la fois"],
+      expl: "Deux strates qui contiennent la même association de fossiles stratigraphiques ont le même âge, même si elles sont éloignées et de nature différente. L'aspect d'une roche (lithologie) ne suffit pas.",
+      notion: "Biostratigraphie", src: "Cours, diapos 26 et 32 · BO" },
+    { id: "GEO1-q08", n: 1, q: "Qu'est-ce qu'une biozone ?",
+      bonne: "L'intervalle de temps entre la première et la dernière apparition d'un fossile", faux: ["La zone géographique où une espèce fossile vit encore aujourd'hui", "La couche de roche la plus riche en fossiles de tout un affleurement", "Le milieu de vie actuel d'un groupe d'êtres vivants, sur une carte du monde"],
+      expl: "Une biozone est délimitée dans le temps par la première apparition et la dernière occurrence d'une espèce fossile, et dans l'espace par son aire de répartition.",
+      notion: "Biostratigraphie", src: "Cours, diapo 32" },
+    { id: "GEO1-q09", n: 1, q: "Qu'appelle-t-on la demi-vie (ou période) d'un élément radioactif ?",
+      bonne: "Le temps nécessaire pour que la quantité d'élément père diminue de moitié", faux: ["Le temps nécessaire pour que tout l'élément père ait disparu de la roche", "La moitié du temps écoulé depuis la formation de la roche étudiée", "Le temps nécessaire pour que la quantité d'élément fils double"],
+      expl: "La demi-vie T est le temps au bout duquel la moitié de l'élément père s'est désintégrée. Elle est propre à chaque élément. L'élément père ne disparaît jamais tout à fait : il diminue de moitié à chaque période.",
+      notion: "Radiochronologie", src: "Cours, diapos 39 et 45 · BO" },
+    { id: "GEO1-q10", n: 1, q: "À quel moment correspond l'âge obtenu par radiochronologie ?",
+      bonne: "À la fermeture du système, quand il n'échange plus avec l'environnement", faux: ["À l'apparition de l'élément radioactif dans l'Univers, il y a très longtemps", "Au moment où l'échantillon a été prélevé sur le terrain par le géologue", "Au dépôt de la couche sédimentaire la plus ancienne de la région"],
+      expl: "L'horloge démarre quand le système (minéral ou roche) se ferme : il n'échange plus d'éléments avec son environnement, par exemple quand un cristal se forme dans un magma qui refroidit.",
+      notion: "Radiochronologie", src: "Cours, diapos 45 et 47 · BO" },
+    { id: "GEO1-q11", n: 1, q: "Comment s'emboîtent les unités de l'échelle chronostratigraphique, de la plus petite à la plus grande ?",
+      bonne: "Étage, période, ère", faux: ["Ère, période, étage", "Période, étage, ère", "Étage, ère, période"],
+      expl: "Des ensembles d'étages forment les périodes (comme le Jurassique) et des ensembles de périodes forment les ères (comme le Paléozoïque).",
+      notion: "Échelle stratigraphique", src: "Cours, diapo 33 · BO" },
+
+    { id: "GEO1-q12", n: 2, q: "Des couches sédimentaires sont fortement inclinées. D'après le principe d'horizontalité, que peut-on en déduire ?",
+      bonne: "Elles ont été déformées après leur dépôt", faux: ["Elles se sont déposées inclinées, sur une pente", "Elles sont plus anciennes que les couches horizontales", "Elles ne peuvent pas être datées par chronologie relative"],
+      expl: "Les couches sédimentaires se déposent horizontalement : toute inclinaison ou plissement est postérieur à leur dépôt. L'inclinaison ne dit rien, à elle seule, de leur âge par rapport à d'autres couches.",
+      notion: "Principes de chronologie relative", src: "Cours, diapo 12" },
+    { id: "GEO1-q13", n: 2, q: "À Lyme Regis, pourquoi utiliser les ammonites plutôt que les ichtyosaures pour dater les couches ?",
+      bonne: "Les ammonites sont abondantes, répandues et évoluaient vite",
+      faux: ["Les ichtyosaures vivaient dans un milieu marin beaucoup plus profond", "Les ammonites sont plus faciles à extraire de la roche que les os", "Les ichtyosaures ne se sont jamais fossilisés dans ces roches"],
+      expl: "Les grands vertébrés marins sont rares dans l'espace comme dans le temps. Les ammonites, nombreuses, largement réparties et à courte durée d'existence, permettent de caractériser des intervalles de temps courts et de corréler des sites éloignés.",
+      notion: "Biostratigraphie", src: "Cours, diapos 26 à 28" },
+    { id: "GEO1-q14", n: 2, q: "Sur quels critères les coupures de l'échelle des temps géologiques sont-elles établies ?",
+      bonne: "Sur l'apparition ou la disparition de groupes fossiles", faux: ["Sur l'épaisseur des couches de roches déposées", "Sur la couleur et la nature des roches sédimentaires", "Sur des durées fixes, toutes égales entre elles, en millions d'années"],
+      expl: "Les coupures sont établies sur des critères paléontologiques : l'apparition ou la disparition de groupes fossiles. Elles sont fixées par des stratotypes de référence. Leurs durées sont donc inégales.",
+      notion: "Échelle stratigraphique", src: "Cours, diapo 33 · BO" },
+    { id: "GEO1-q15", n: 2, q: "Pourquoi les limites entre les ères correspondent-elles à de grands événements, comme la limite Permien-Trias ?",
+      bonne: "Ce sont les crises biologiques les plus intenses, avec de nombreuses disparitions",
+      faux: ["Ce sont les moments où les roches sédimentaires sont les plus épaisses et les plus dures", "Ce sont des dates choisies pour que toutes les ères aient exactement la même durée", "Ce sont les moments où apparaissent les toutes premières roches magmatiques"],
+      expl: "Les coupures de rang le plus élevé (entre ères) correspondent aux événements paléontologiques les plus intenses : de grandes crises biologiques, comme celle de la limite Permien-Trias, il y a environ 252 millions d'années.",
+      notion: "Échelle stratigraphique", src: "Cours, diapos 33 et 34 · BO" },
+    { id: "GEO1-q16", n: 2, q: "Pourquoi l'évolution des êtres vivants permet-elle d'orienter le temps géologique ?",
+      bonne: "Elle est irréversible : une espèce disparue ne réapparaît jamais",
+      faux: ["Elle est cyclique : les mêmes espèces reviennent régulièrement", "Elle est lente et identique dans tous les groupes", "Elle s'arrête lors des crises biologiques"],
+      expl: "Une espèce éteinte ne réapparaît pas : chaque association de fossiles caractérise un moment unique de l'histoire de la Terre, ce qui permet d'ordonner les couches dans le temps.",
+      notion: "Biostratigraphie", src: "Cours, diapos 5 et 32" },
+    { id: "GEO1-q17", n: 2, q: "Pourquoi faut-il estimer l'âge d'une roche par chronologie relative avant de la dater par radiochronologie ?",
+      bonne: "Pour choisir un chronomètre dont la demi-vie est adaptée à l'âge supposé",
+      faux: ["Pour savoir quelle quantité d'élément fils il faut ajouter à l'échantillon", "Parce que la radiochronologie ne fonctionne que sur des fossiles d'animaux", "Pour vérifier que la roche contient bien des ammonites ou des trilobites"],
+      expl: "Chaque chronomètre a une période propre : il ne convient que pour une gamme d'âges. L'âge approximatif, obtenu par chronologie relative, oriente le choix du chronomètre.",
+      notion: "Choix du chronomètre", src: "Cours, diapo 46 · BO" },
+    { id: "GEO1-q18", n: 2, q: "Dans la méthode Rb/Sr, pourquoi divise-t-on les quantités par celle de ⁸⁶Sr ?",
+      bonne: "⁸⁶Sr n'est ni radioactif ni radiogénique : sa quantité reste constante",
+      faux: ["⁸⁶Sr est l'élément père, qui se désintègre en ⁸⁷Rb au cours du temps", "⁸⁶Sr est produit en continu par la désintégration du rubidium 87", "⁸⁶Sr disparaît entièrement au moment de la fermeture du système"],
+      expl: "⁸⁶Sr n'est ni produit ni détruit au cours du temps : il sert de référence stable. On mesure alors des rapports (⁸⁷Sr/⁸⁶Sr, ⁸⁷Rb/⁸⁶Sr) par spectrométrie de masse. ⁸⁷Rb est l'élément père, ⁸⁷Sr l'élément fils.",
+      notion: "Radiochronologie", src: "Cours, diapo 40" },
+    { id: "GEO1-q19", n: 2, q: "Pourquoi différents minéraux d'une même roche, datés avec différents chronomètres, peuvent-ils donner des âges différents ?",
+      bonne: "Leurs températures de fermeture diffèrent : ils se ferment à des moments différents",
+      faux: ["Certains minéraux sont beaucoup plus anciens que la roche qui les contient", "Les chronomètres utilisés sont toujours imprécis et donc peu fiables", "La radioactivité est plus rapide dans certains minéraux que dans d'autres"],
+      expl: "Chaque minéral se ferme en passant sous sa propre température de fermeture. Lors du refroidissement d'une roche, les minéraux se ferment successivement : leurs âges diffèrent. La vitesse de désintégration, elle, ne dépend pas du minéral.",
+      notion: "Radiochronologie", src: "Cours, diapos 45 et 47 · BO" },
+    { id: "GEO1-q20", n: 2, q: "Quelles roches peut-on dater par radiochronologie ?",
+      bonne: "Des roches magmatiques ou métamorphiques, ou leurs minéraux", faux: ["Uniquement des roches sédimentaires contenant des fossiles", "Uniquement des roches très récentes, de moins de 1 000 ans", "N'importe quelle roche, sans tenir compte de son origine ni de son histoire"],
+      expl: "On date des roches magmatiques ou métamorphiques, entières ou à partir de leurs minéraux isolés : leur fermeture correspond à une cristallisation. Les roches sédimentaires sont surtout datées par leurs fossiles.",
+      notion: "Radiochronologie", src: "Cours, diapo 46 · BO" },
+    { id: "GEO1-q21", n: 2, q: "Pour dater une roche par radiochronologie, que mesure-t-on et que calcule-t-on ?",
+      bonne: "On mesure des rapports d'isotopes, puis on calcule l'âge", faux: ["On mesure directement l'âge, sans aucun calcul", "On mesure la demi-vie, puis on calcule les rapports d'isotopes", "On mesure l'épaisseur des couches, puis on calcule l'âge"],
+      expl: "Le spectromètre de masse mesure les proportions d'éléments père et fils (des rapports isotopiques). L'âge est ensuite calculé grâce à la loi de désintégration, dont la constante λ est connue.",
+      notion: "Radiochronologie", src: "Cours, diapos 40 et 45" },
+    { id: "GEO1-q22", n: 2, q: "Qu'a apporté la datation absolue à l'échelle stratigraphique construite grâce aux fossiles ?",
+      bonne: "Un âge chiffré, en millions d'années, pour chaque limite", faux: ["L'ordre de succession des étages, encore inconnu avant elle", "La découverte des crises biologiques", "La définition des stratotypes de référence"],
+      expl: "La chronologie relative et les fossiles donnent l'ordre des événements. La radiochronologie a permis d'attribuer un âge numérique aux limites de l'échelle : on parle de cadre temporel précis.",
+      notion: "Échelle stratigraphique", src: "Cours, diapos 31 et 47" },
+    { id: "GEO1-q23", n: 2, fig: {id:"GEO1-f01", letters:{}, show:[]}, q: "Sur cette coupe, la couche 4 contient des galets du granite G. Quel principe permet d'affirmer que G est plus ancien que la couche 4 ?",
+      bonne: "Le principe d'inclusion", faux: ["Le principe de superposition", "Le principe de recoupement", "Le principe de continuité"],
+      expl: "Les galets de granite existaient avant d'être englobés dans la couche 4 : le granite G est plus ancien qu'elle. C'est le principe d'inclusion.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 11 et 23" },
+
+    { id: "GEO1-q24", n: 3, fig: {id:"GEO1-f01", letters:{}, show:[]}, q: "Sur cette coupe, la faille F recoupe les couches 1 à 3 et le granite G, mais pas les couches 4 et 5. Le filon D recoupe tout. Quel ordre chronologique est juste ?",
+      bonne: "Couches 1 à 3, granite G, faille F, couches 4 et 5, filon D",
+      faux: ["Couches 1 à 3, faille F, granite G, couches 4 et 5, filon D", "Granite G, couches 1 à 3, faille F, filon D, couches 4 et 5", "Couches 1 à 5, granite G, faille F, filon D"],
+      expl: "Le granite recoupe les couches 1 à 3 : il leur est postérieur. La faille recoupe le granite : elle est plus récente que lui. Elle s'arrête sous la discordance : les couches 4 et 5 se sont déposées après. Le filon D, qui recoupe tout, est le plus récent.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 9 à 14 et 23" },
+    { id: "GEO1-q25", n: 3, q: "Une roche contient des Globotruncanidés et des Hétérohélicidés, mais aucun Globigérinidé. D'après le tableau de répartition de ces foraminifères, de quand date-t-elle ?",
+      bonne: "Du Crétacé supérieur (Santonien à Maastrichtien)", faux: ["Du Paléocène (Danien à Thanétien)", "De la limite exacte Crétacé-Paléocène", "Impossible à dire, car les Hétérohélicidés existent aux deux époques"],
+      expl: "Les Globotruncanidés n'existent que du Santonien au Maastrichtien (Crétacé supérieur) et les Globigérinidés n'apparaissent qu'au Danien. Les Hétérohélicidés, présents aux deux époques, ne suffisent pas, mais l'association des trois indices permet de conclure.",
+      notion: "Biostratigraphie", src: "Cours, diapos 29 et 30" },
+    { id: "GEO1-q26", n: 3, q: "Une roche contient des Globigérinidés et des Hétérohélicidés, mais aucun Globotruncanidé. De quand date-t-elle ?",
+      bonne: "Du Paléocène (Danien à Thanétien)", faux: ["Du Crétacé supérieur (Santonien à Maastrichtien)", "Du Santonien uniquement", "De n'importe quel étage du tableau"],
+      expl: "Les Globigérinidés apparaissent au Danien, et les Globotruncanidés ont disparu à la fin du Maastrichtien : la roche date du Paléocène.",
+      notion: "Biostratigraphie", src: "Cours, diapos 29 et 30" },
+    { id: "GEO1-q27", n: 3, q: "À Lyme Regis et à Robin Hood's Bay, deux couches de nature différente contiennent la même association d'ammonites. Que peut-on en conclure ?",
+      bonne: "Elles ont le même âge, malgré leur nature différente", faux: ["Elles ont des âges différents, puisque leur nature diffère", "La plus épaisse des deux est forcément la plus ancienne", "On ne peut rien conclure sans une datation absolue"],
+      expl: "D'après le principe d'identité paléontologique, deux strates contenant la même association de fossiles stratigraphiques ont le même âge, quelle que soit la roche. C'est ainsi qu'on corrèle des formations éloignées.",
+      notion: "Biostratigraphie", src: "Cours, diapos 26 à 28 · BO" },
+    { id: "GEO1-q28", n: 3, q: "Un minéral ne contient plus que 25 % de la quantité initiale de son élément père. Combien de demi-vies se sont écoulées depuis la fermeture du système ?",
+      bonne: "2", faux: ["4", "1", "3"],
+      expl: "Après une demi-vie, il reste 50 % ; après deux, 25 % (la moitié de la moitié). 4 vient d'un raisonnement linéaire (« 25 % = un quart »).",
+      notion: "Radiochronologie", src: "Cours, diapos 39 et 45" },
+    { id: "GEO1-q29", n: 3, q: "Quelle proportion de l'élément père reste-t-il après trois demi-vies ?",
+      bonne: "12,5 %", faux: ["25 %", "33 %", "0 %"],
+      expl: "À chaque demi-vie, la quantité est divisée par deux : 100 % → 50 % → 25 % → 12,5 %. L'élément père ne disparaît jamais complètement.",
+      notion: "Radiochronologie", src: "Cours, diapos 39 et 45" },
+    { id: "GEO1-q30", n: 3, q: "La droite isochrone Rb/Sr d'un granite a une pente a = 0,0042. Avec t = ln(a + 1) / λ et λ = 1,42 × 10⁻¹¹ an⁻¹, quel est l'âge du granite ?",
+      bonne: "Environ 295 millions d'années", faux: ["Environ 29,5 millions d'années", "Environ 2,95 milliards d'années", "Environ 4,2 millions d'années"],
+      expl: "ln(1,0042) ≈ 0,00419 ; t ≈ 0,00419 / 1,42 × 10⁻¹¹ ≈ 2,95 × 10⁸ ans, soit environ 295 Ma. Les autres réponses viennent d'erreurs de puissance de 10.",
+      notion: "Radiochronologie", src: "Cours, diapos 40 à 44" },
+    { id: "GEO1-q31", n: 3, q: "Le carbone 14 a une demi-vie d'environ 5 730 ans, le potassium 40 (K/Ar) d'environ 1,3 milliard d'années. Un chronomètre convient pour des âges compris entre 0,01 et 10 demi-vies. Lequel choisir pour un objet d'environ 30 000 ans ?",
+      bonne: "Le carbone 14", faux: ["Le couple K/Ar", "Les deux conviennent aussi bien", "Aucun des deux ne convient"],
+      expl: "Pour le carbone 14 : 0,01 × 5 730 ≈ 57 ans et 10 × 5 730 = 57 300 ans : 30 000 ans est dans l'intervalle. Pour K/Ar, la limite basse est d'environ 13 millions d'années : l'objet est bien trop jeune.",
+      notion: "Choix du chronomètre", src: "Cours, diapos 37 et 46 · BO" },
+    { id: "GEO1-q32", n: 3, q: "À La Palma, en 2021, une coulée de lave a recouvert une route et des maisons. Que pourra déduire un géologue du futur qui observera cet ensemble ?",
+      bonne: "La coulée est plus récente que la route qu'elle recouvre", faux: ["La route est plus récente que la coulée qui la recouvre", "La route et la coulée ont exactement le même âge géologique", "On ne peut rien déduire sans fossiles ni datation absolue"],
+      expl: "La coulée repose sur la route : d'après le principe de superposition, elle s'est mise en place après elle. On peut l'appliquer à toutes sortes d'objets, pas seulement aux couches sédimentaires.",
+      notion: "Principes de chronologie relative", src: "Cours, diapos 8 et 9" }
+  ],
+  cartes: [
+    { id: "GEO1-c01", t: "Principes", q: "Quels principes fondent la chronologie relative ?", a: "Superposition, recoupement et inclusion.", plus: "Aussi : continuité et horizontalité.", src: "Cours, diapos 9 à 12 et 23 · BO" },
+    { id: "GEO1-c02", t: "Définition", q: "Qu'est-ce qu'un fossile stratigraphique ?", a: "Un fossile répandu, abondant, à courte durée d'existence.", plus: "Ex : ammonites, trilobites, foraminifères.", src: "Cours, diapos 26 et 32 · BO" },
+    { id: "GEO1-c03", t: "Principe", q: "Que dit le principe d'identité paléontologique ?", a: "Même association de fossiles, même âge.", plus: "Il permet de corréler des régions éloignées.", src: "Cours, diapo 32 · BO" },
+    { id: "GEO1-c04", t: "Échelle", q: "Comment sont fixées les coupures des temps géologiques ?", a: "Par l'apparition ou la disparition de groupes fossiles.", plus: "Grandes crises = limites entre ères (ex : Permien-Trias).", src: "Cours, diapo 33 · BO" },
+    { id: "GEO1-c05", t: "Définition", q: "Qu'est-ce que la demi-vie d'un élément radioactif ?", a: "Le temps pour que l'élément père diminue de moitié.", plus: "Elle est propre à chaque élément.", src: "Cours, diapo 45 · BO" },
+    { id: "GEO1-c06", t: "Méthode", q: "Que mesure-t-on pour dater une roche ?", a: "Les proportions d'éléments père et fils.", plus: "Rapports isotopiques mesurés par spectrométrie de masse.", src: "Cours, diapos 40 et 45" },
+    { id: "GEO1-c07", t: "Notion", q: "À quoi correspond l'âge radiochronologique ?", a: "À la fermeture du système.", plus: "Plus d'échanges avec l'extérieur (ex : cristallisation).", src: "Cours, diapos 45 et 47 · BO" },
+    { id: "GEO1-c08", t: "Méthode", q: "Comment choisir un chronomètre ?", a: "Selon sa demi-vie et l'âge supposé de l'objet.", plus: "Âge supposé estimé d'abord par chronologie relative.", src: "Cours, diapo 46 · BO" },
+    { id: "GEO1-c09", t: "Formule", q: "Comment calculer l'âge avec une isochrone Rb/Sr ?", a: "t = ln(a + 1) / λ, avec a la pente.", plus: "λ = 1,42 × 10⁻¹¹ an⁻¹ pour le couple Rb/Sr.", src: "Cours, diapos 40 à 44" },
+    { id: "GEO1-c10", t: "Schéma", fig: "GEO1-f01", q: "Légende la coupe : quels principes ?", a: "Superposition, recoupement (faille, filon), inclusion (galets), discordance.", src: "Coupe originale · Cours, diapos 9 à 14" },
+    { id: "GEO1-c11", t: "Schéma", fig: "GEO1-f02", q: "Légende la courbe de décroissance radioactive.", a: "P décroît, F croît ; à chaque demi-vie T, P est divisé par deux.", src: "Schéma original · Cours, diapo 39" }
+  ]
+});
+
+CHAPITRES.push({
+  id: "GEO2",
+  partie: "À la recherche du passé géologique de notre planète",
+  partieCourt: "Géologie",
+  court: "Ch. 2 · Les traces du passé mouvementé de la Terre",
+  titre: "À la recherche du passé géologique de notre planète · Chapitre 2 : Les traces du passé mouvementé de la Terre",
+  figs: {
+    "GEO2-f01": { titre: "Le cycle orogénique", vb: "0 0 400 430",
+      labels: {1:"Continent stable", 2:"Rift continental", 3:"Océan en expansion", 4:"Subduction", 5:"Fermeture océanique", 6:"Collision", 7:"Chaîne érodée"},
+      draw: (L,A,H)=>{
+        const cc=p=>`<polygon class="cc" points="${p}"/>`, oc=p=>`<polygon class="oc" points="${p}"/>`;
+        const pic={
+          1:(x,y)=>cc(`${x-40},${y} ${x+40},${y} ${x+40},${y+10} ${x-40},${y+10}`),
+          2:(x,y)=>cc(`${x-40},${y} ${x-5},${y} ${x-11},${y+10} ${x-40},${y+10}`)+cc(`${x+5},${y} ${x+40},${y} ${x+40},${y+10} ${x+11},${y+10}`)+`<polygon class="mag" points="${x-8},${y+10} ${x+8},${y+10} ${x},${y+3}"/>`,
+          3:(x,y)=>cc(`${x-40},${y} ${x-20},${y} ${x-16},${y+10} ${x-40},${y+10}`)+oc(`${x-18},${y+6} ${x+18},${y+6} ${x+18},${y+10} ${x-18},${y+10}`)+cc(`${x+20},${y} ${x+40},${y} ${x+40},${y+10} ${x+16},${y+10}`)+`<line class="dor" x1="${x}" y1="${y+2}" x2="${x}" y2="${y+6}"/>`,
+          4:(x,y)=>cc(`${x-40},${y} ${x-8},${y} ${x-4},${y+10} ${x-40},${y+10}`)+oc(`${x-8},${y+6} ${x+26},${y+6} ${x+26},${y+10} ${x-4},${y+10} ${x-16},${y+22} ${x-20},${y+19}`)+cc(`${x+26},${y} ${x+40},${y} ${x+40},${y+10} ${x+26},${y+10}`),
+          5:(x,y)=>cc(`${x-40},${y} ${x-4},${y} ${x},${y+10} ${x-40},${y+10}`)+oc(`${x-2},${y+6} ${x+6},${y+6} ${x+6},${y+10} ${x},${y+10} ${x-10},${y+22} ${x-14},${y+19}`)+cc(`${x+6},${y} ${x+40},${y} ${x+40},${y+10} ${x+6},${y+10}`),
+          6:(x,y)=>cc(`${x-40},${y+10} ${x-40},${y+2} ${x-12},${y+2} ${x},${y-10} ${x+12},${y+2} ${x+40},${y+2} ${x+40},${y+10} ${x+12},${y+10} ${x},${y+20} ${x-12},${y+10}`)+`<line class="sut" x1="${x-2}" y1="${y-6}" x2="${x+3}" y2="${y+14}"/>`,
+          7:(x,y)=>cc(`${x-40},${y} ${x+40},${y} ${x+40},${y+10} ${x+10},${y+10} ${x},${y+15} ${x-10},${y+10} ${x-40},${y+10}`)
+        };
+        const P=[[200,40],[335,110],[325,240],[270,350],[130,350],[60,240],[65,110]];
+        let s="";
+        P.forEach((p,i)=>{s+=pic[i+1](p[0],p[1]);});
+        [[[245,48],[300,104]],[[335,162],[330,226]],[[310,292],[286,338]],[[228,356],[172,356]],[[110,338],[74,294]],[[62,226],[65,164]],[[100,104],[155,48]]].forEach(a=>{s+=A(a[0],a[1],0);});
+        s+=H.t(200,200,"Cycle")+H.t(200,218,"orogénique");
+        s+=L(1,200,82)+L(2,335,152)+L(3,316,282)+L(4,270,392)+L(5,130,392)+L(6,60,282)+L(7,65,152);
+        return s;
+      } },
+    "GEO2-f02": { titre: "Une marge passive : failles normales et blocs basculés", vb: "0 0 400 345",
+      labels: {1:"Faille normale", 2:"Bloc basculé", 3:"Sédiments antérieurs", 4:"Sédiments en éventail", 5:"Sédiments postérieurs"},
+      draw: (L,A,H)=>{
+        const f1=y=>130+(y-105)*35/145, f2=y=>270+(y-125)*35/125, r=v=>v.toFixed(1);
+        let g="";
+        g+=`<rect class="post" x="0" y="72" width="400" height="160"/>`;
+        g+=`<line class="strat" x1="0" y1="88" x2="400" y2="88"/>`;
+        g+=`<polygon class="fan" points="0,105 130,105 0,130"/>`;
+        g+=`<polygon class="fan" points="${r(f1(125))},125 270,125 ${r(f1(160))},160"/>`;
+        g+=`<polygon class="fan" points="${r(f2(165))},165 400,165 ${r(f2(185))},185"/>`;
+        [[130,105,0,113,0,121],[270,125,f1(137),137,f1(148),148],[400,165,f2(172),172,f2(179),179]].forEach(q=>{g+=`<line class="strat" x1="${q[0]}" y1="${q[1]}" x2="${r(q[2])}" y2="${q[3]}"/><line class="strat" x1="${q[0]}" y1="${q[1]}" x2="${r(q[4])}" y2="${q[5]}"/>`;});
+        g+=`<polygon class="soc" points="0,130 130,105 165,250 0,250"/>`;
+        g+=`<polygon class="soc" points="${r(f1(160))},160 270,125 305,250 165,250"/>`;
+        g+=`<polygon class="soc" points="${r(f2(185))},185 400,165 400,250 305,250"/>`;
+        g+=`<polygon class="tri" points="0,130 130,105 ${r(f1(115))},115 0,140"/>`;
+        g+=`<polygon class="tri" points="${r(f1(160))},160 270,125 ${r(f2(135))},135 ${r(f1(170))},170"/>`;
+        g+=`<polygon class="tri" points="${r(f2(185))},185 400,165 400,175 ${r(f2(195))},195"/>`;
+        g+=`<line class="fault" x1="130" y1="105" x2="165" y2="250"/><line class="fault" x1="270" y1="125" x2="305" y2="250"/>`;
+        g+=`<rect class="cadre" x="0" y="72" width="400" height="178"/>`;
+        let s=`<g transform="translate(0,60)">${g}</g>`;
+        s+=H.t(396,126,"vers l'océan →","end");
+        s+=`<line class="ln" x1="${r(f2(215))}" y1="275" x2="340" y2="320"/><line class="ln" x1="215" y1="250" x2="200" y2="320"/>`;
+        s+=`<line class="ln" x1="70" y1="24" x2="60" y2="${60+125}"/><line class="ln" x1="200" y1="54" x2="190" y2="${60+137}"/><line class="ln" x1="325" y1="24" x2="345" y2="${60+92}"/>`;
+        s+=L(1,340,338)+L(2,200,338)+L(3,6,18,"start")+L(4,200,48)+L(5,394,18,"end");
+        return s;
+      } },
+    "GEO2-f03": { titre: "La séquence ophiolitique", vb: "0 0 480 320",
+      labels: {1:"Radiolarites", 2:"Basaltes (coussins)", 3:"Gabbros", 4:"Péridotites", 5:"Croûte océanique", 6:"Manteau lithosphérique"},
+      draw: (L,A,H)=>{
+        const x0=180,w=70; let s="";
+        s+=`<rect class="rad" x="${x0}" y="30" width="${w}" height="30"/>`;
+        s+=`<rect class="bas" x="${x0}" y="60" width="${w}" height="70"/>`;
+        for(let r=0;r<4;r++)for(let c=0;c<(r%2?3:4);c++){s+=`<ellipse class="pil" cx="${x0+9+c*17+(r%2?8:0)}" cy="${69+r*17}" rx="8" ry="7"/>`;}
+        s+=`<rect class="gab" x="${x0}" y="130" width="${w}" height="80"/>`;
+        [[200,150],[230,160],[195,180],[225,195],[213,172]].forEach(p=>{s+=`<text class="crx2" x="${p[0]}" y="${p[1]}">+</text>`;});
+        s+=`<rect class="per" x="${x0}" y="210" width="${w}" height="90"/>`;
+        s+=`<rect class="cadre" x="${x0}" y="30" width="${w}" height="270"/>`;
+        s+=`<path class="brace" d="M263,60 q8,0 8,10 v50 q0,10 8,10 q-8,0 -8,10 v50 q0,10 -8,10"/>`;
+        s+=`<path class="brace" d="M263,210 q8,0 8,10 v25 q0,10 8,10 q-8,0 -8,10 v25 q0,10 -8,10"/>`;
+        s+=L(1,170,50,"end")+L(2,170,100,"end")+L(3,170,175,"end")+L(4,170,260,"end")+L(5,287,140,"start")+L(6,287,260,"start");
+        return s;
+      } },
+    "GEO2-f04": { titre: "Diagramme pression-température et histoire des métagabbros", vb: "0 0 450 330",
+      labels: {1:"Hydrothermal (expansion)", 2:"Subduction (HP-BT)", 3:"Schiste vert", 4:"Schiste bleu", 5:"Éclogite"},
+      draw: (L,A,H)=>{
+        const X=t=>60+t*0.32, Y=p=>50+p*0.104, r=v=>v.toFixed(1);
+        const z=(cls,t1,t2,p1,p2)=>`<rect class="${cls}" x="${r(X(t1))}" y="${r(Y(p1))}" width="${r(X(t2)-X(t1))}" height="${r(Y(p2)-Y(p1))}"/>`;
+        let s=z("zsv",100,550,0,450)+z("zsb",50,480,450,1150)+z("zec",350,800,1200,2500);
+        s+=`<line class="axe" x1="60" y1="50" x2="388" y2="50" marker-end="url(#ah)"/><line class="axe" x1="60" y1="50" x2="60" y2="318" marker-end="url(#ah)"/>`;
+        [0,200,400,600,800,1000].forEach(t=>{s+=`<text class="tk" x="${r(X(t))}" y="42" text-anchor="middle">${t}</text>`;});
+        [500,1000,1500,2000,2500].forEach(p=>{s+=`<text class="tk" x="54" y="${r(Y(p)+4)}" text-anchor="end">${p}</text>`;});
+        s+=`<text class="tk" x="388" y="22" text-anchor="end">Température (°C)</text><text class="tk" x="66" y="326" text-anchor="start">Pression (MPa) · profondeur croissante ↓</text>`;
+        const G={1:[950,100],2:[450,150],3:[350,1000],4:[550,2000]};
+        const p=k=>[X(G[k][0]),Y(G[k][1])];
+        s+=`<line class="arH" x1="${r(p(1)[0]-8)}" y1="${r(p(1)[1])}" x2="${r(p(2)[0]+10)}" y2="${r(p(2)[1])}" marker-end="url(#ah)"/>`;
+        s+=`<line class="arS" x1="${r(p(2)[0]-2)}" y1="${r(p(2)[1]+8)}" x2="${r(p(3)[0]+1)}" y2="${r(p(3)[1]-9)}" marker-end="url(#ah)"/>`;
+        s+=`<line class="arS" x1="${r(p(3)[0]+5)}" y1="${r(p(3)[1]+7)}" x2="${r(p(4)[0]-5)}" y2="${r(p(4)[1]-8)}" marker-end="url(#ah)"/>`;
+        [1,2,3,4].forEach(k=>{const q=p(k);s+=`<circle class="pt" cx="${r(q[0])}" cy="${r(q[1])}" r="5"/><text class="gk" x="${r(q[0]+(k===4?9:-9))}" y="${r(q[1]+(k===1?-2:k===2?-4:k===3?18:5))}" text-anchor="${k===4?"start":"end"}">G${k}</text>`;});
+        s+=L(1,238,96,"start")+L(2,316,170)+L(3,140,90)+L(4,158,136,"end")+L(5,290,296);
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "GEO2-s01", fig: "GEO2-f01", titre: "Le cycle orogénique",
+      consigne: "Dessine les étapes d'un cycle orogénique sous forme d'un cycle fermé, de la croûte continentale stable jusqu'à la chaîne érodée.",
+      criteres: ["Le départ : une croûte continentale stable", "Un rift continental (fragmentation du continent)", "Un océan en expansion, avec une dorsale", "Le début de la subduction, puis la fermeture de l'océan", "La collision et la formation d'une chaîne de montagnes", "L'érosion de la chaîne, qui ramène à une croûte continentale stable : le cycle est fermé", "Des flèches qui relient les étapes dans l'ordre et un titre"],
+      src: "D'après votre diapo 13 (schéma du cycle orogénique) · BO" },
+    { id: "GEO2-s02", fig: "GEO2-f02", titre: "Les marques d'une marge passive",
+      consigne: "Dessine une coupe de marge passive qui montre comment dater l'ouverture d'un océan grâce aux sédiments.",
+      criteres: ["Des failles normales qui séparent des blocs basculés", "Des sédiments antérieurs au rifting, basculés avec les blocs et recoupés par les failles", "Des sédiments déposés pendant le basculement, disposés en éventail contre les failles", "Des sédiments postérieurs, horizontaux, non affectés par les failles", "L'indication de l'âge du rifting : postérieur aux sédiments recoupés, antérieur aux sédiments horizontaux", "Un titre et des légendes"],
+      src: "Cours, diapos 18, 23 et 26 · BO" },
+    { id: "GEO2-s03", fig: "GEO2-f03", titre: "La séquence ophiolitique",
+      consigne: "Dessine la succession des roches d'une ophiolite complète, de haut en bas, et indique ce qu'elles représentaient dans la lithosphère océanique.",
+      criteres: ["Des sédiments marins profonds au sommet (radiolarites)", "Des basaltes, souvent en coussins", "Des gabbros (métagabbros dans les Alpes)", "Des péridotites (serpentinites quand elles sont hydratées)", "Basaltes et gabbros = croûte océanique ; péridotites = manteau lithosphérique", "Un titre et des légendes"],
+      src: "D'après votre diapo 34 · Cours, diapos 29, 32 et 33" }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "GEO2-q01", n: 1, q: "Qu'appelle-t-on une orogenèse ?",
+      bonne: "L'ensemble des mécanismes qui aboutissent à la formation d'une chaîne de montagnes", faux: ["L'ensemble des mécanismes qui aboutissent à l'ouverture d'un nouvel océan entre deux continents", "La destruction progressive d'une chaîne de montagnes par l'érosion et l'altération", "La formation de la lithosphère océanique au niveau d'une dorsale en expansion"],
+      expl: "L'orogenèse désigne la formation d'une chaîne de montagnes. Le cycle orogénique, lui, va plus loin : il inclut l'ouverture d'un océan avant la chaîne et son démantèlement après.",
+      notion: "Cycle orogénique", src: "Cours, diapo 5" },
+    { id: "GEO2-q02", n: 1, q: "Qu'est-ce qu'un cycle orogénique ?",
+      bonne: "La succession des événements qui mènent à la formation puis au démantèlement d'une chaîne", faux: ["La succession des événements qui mènent à la formation d'un supercontinent unique", "La répétition des séismes au même endroit d'une chaîne de montagnes au cours du temps", "L'alternance des périodes glaciaires et interglaciaires dans une chaîne de montagnes"],
+      expl: "Un cycle orogénique va de la fragmentation d'un continent (rift, océan) à la subduction, à la collision qui forme la chaîne, puis à son démantèlement par l'érosion.",
+      notion: "Cycle orogénique", src: "Cours, diapos 12 et 13 · BO" },
+    { id: "GEO2-q03", n: 1, q: "Qu'appelle-t-on une ceinture orogénique ?",
+      bonne: "L'ensemble des chaînes de montagnes formées au cours d'un même cycle orogénique", faux: ["Une chaîne de montagnes isolée, formée loin de toute limite de plaques lithosphériques", "L'ensemble des chaînes de montagnes situées sur un même continent, quel que soit leur âge", "La bande de roches métamorphiques qui entoure un pluton granitique"],
+      expl: "Une ceinture orogénique regroupe les chaînes formées pendant un même cycle. Exemple : la ceinture alpine (Atlas, Alpes, Carpates, Caucase, Himalaya…), formée au Cénozoïque.",
+      notion: "Ceintures orogéniques", src: "Cours, diapos 11 et 12 · BO" },
+    { id: "GEO2-q04", n: 1, q: "De quels cycles orogéniques trouve-t-on surtout les traces en France ?",
+      bonne: "Le cycle hercynien (ou varisque), au Paléozoïque, et le cycle alpin, au Cénozoïque", faux: ["Le cycle alpin, au Paléozoïque, et le cycle hercynien (ou varisque), au Cénozoïque", "Uniquement le cycle alpin, au Cénozoïque, qui a effacé toutes les traces plus anciennes", "Le cycle hercynien (ou varisque) et le cycle alpin, tous deux au Mésozoïque"],
+      expl: "L'orogenèse hercynienne (ou varisque) date de la fin du Paléozoïque (ère primaire) ; l'orogenèse alpine, du Cénozoïque (ère tertiaire).",
+      notion: "Ceintures orogéniques", src: "Cours, diapo 12" },
+    { id: "GEO2-q05", n: 1, q: "Quel est l'âge des fonds océaniques les plus anciens encore en place ?",
+      bonne: "Moins de 200 millions d'années", faux: ["Environ 4 milliards d'années", "Environ 2,5 milliards d'années", "Moins de 2 millions d'années"],
+      expl: "Les plus vieux fonds océaniques ont environ 180 millions d'années, alors que des roches continentales atteignent 4 milliards d'années.",
+      notion: "Âge des roches", src: "Cours, diapos 6, 7 et 9" },
+    { id: "GEO2-q06", n: 1, q: "Quelles structures caractérisent une marge passive ?",
+      bonne: "Des failles normales séparant des blocs basculés", faux: ["Des failles inverses et des plis serrés", "Des chevauchements et des nappes de charriage", "Une fosse océanique et un volcanisme andésitique"],
+      expl: "Une marge passive porte des marques de distension : failles normales et blocs basculés. Failles inverses, plis et chevauchements sont des marques de compression (collision). Fosse et volcanisme andésitique caractérisent une marge active (subduction).",
+      notion: "Marges passives", src: "Cours, diapos 18 et 26 · BO" },
+    { id: "GEO2-q07", n: 1, q: "À quoi correspondent les stades initiaux de la fragmentation d'un continent ?",
+      bonne: "Aux rifts continentaux", faux: ["Aux zones de subduction", "Aux chaînes de collision", "Aux ophiolites"],
+      expl: "Le rift continental est le premier stade : la croûte continentale s'amincit et se fracture. Si l'amincissement se poursuit, une dorsale se forme et l'accrétion océanique commence.",
+      notion: "Rift continental", src: "Cours, diapo 26 · BO" },
+    { id: "GEO2-q08", n: 1, q: "Qu'est-ce qu'une ophiolite ?",
+      bonne: "Un fragment de lithosphère océanique observé dans une chaîne de montagnes", faux: ["Un fragment de croûte continentale enfoui puis remonté dans un océan", "Une roche volcanique formée par la fusion partielle en zone de subduction", "Une roche sédimentaire formée par l'accumulation de squelettes siliceux"],
+      expl: "Les ophiolites sont des roches de la lithosphère océanique retrouvées dans les chaînes de montagnes. La dernière proposition définit la radiolarite, un sédiment qui surmonte parfois les ophiolites.",
+      notion: "Ophiolites", src: "Cours, diapo 33 · BO" },
+    { id: "GEO2-q09", n: 1, q: "Quel assemblage de roches caractérise une ophiolite ?",
+      bonne: "Serpentinite, métagabbro et basalte", faux: ["Granite, gneiss et micaschiste", "Calcaire, marne et argile marine", "Andésite, diorite et granodiorite"],
+      expl: "On y retrouve les roches de la lithosphère océanique : péridotite hydratée (serpentinite), gabbro plus ou moins métamorphisé (métagabbro) et basalte. Granite, gneiss et micaschiste sont des roches de croûte continentale ; andésite et diorite, des roches de zone de subduction.",
+      notion: "Ophiolites", src: "Cours, diapos 29 et 33 · BO" },
+    { id: "GEO2-q10", n: 1, q: "Qu'est-ce qu'une serpentinite ?",
+      bonne: "Une péridotite hydratée", faux: ["Un gabbro hydraté", "Un basalte refroidi dans l'eau", "Une argile marine durcie"],
+      expl: "La serpentinite provient de l'hydratation d'une péridotite du manteau, par exemple au contact de l'eau de mer près de la dorsale.",
+      notion: "Ophiolites", src: "Cours, diapos 29 et 33" },
+    { id: "GEO2-q11", n: 1, q: "Quels sont les deux minéraux principaux d'un gabbro de dorsale ?",
+      bonne: "Le feldspath plagioclase et le pyroxène", faux: ["La glaucophane et le grenat", "Le quartz et le mica noir (biotite)", "La chlorite et l'actinote"],
+      expl: "Le gabbro, roche grenue issue du refroidissement lent du magma de la dorsale, est essentiellement formé de plagioclase (blanc) et de pyroxène (sombre). Glaucophane, grenat, chlorite et actinote sont des minéraux du métamorphisme.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapo 39" },
+    { id: "GEO2-q12", n: 1, q: "Quel minéral caractérise le faciès des schistes bleus ?",
+      bonne: "La glaucophane", faux: ["La chlorite", "Le grenat", "Le plagioclase"],
+      expl: "La glaucophane est une amphibole bleue, caractéristique du faciès schiste bleu (métamorphisme de haute pression et basse température). Le grenat, associé à la jadéite, caractérise les éclogites.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 46 à 48" },
+    { id: "GEO2-q13", n: 1, q: "Quels minéraux caractérisent le faciès des éclogites ?",
+      bonne: "La jadéite et le grenat", faux: ["La chlorite et l'actinote", "Le plagioclase et le pyroxène", "La hornblende et la chlorite"],
+      expl: "Le faciès des éclogites, atteint aux plus fortes pressions, est marqué par l'association jadéite + grenat.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 46 à 48" },
+    { id: "GEO2-q14", n: 1, q: "Quelles déformations sont caractéristiques d'une zone de collision ?",
+      bonne: "Plis, failles inverses, chevauchements et nappes de charriage", faux: ["Failles normales, blocs basculés et rifts continentaux", "Dorsales, failles transformantes et volcanisme basaltique", "Fosses océaniques, prismes et volcanisme explosif"],
+      expl: "Les contraintes compressives de la collision plissent les roches et les font glisser les unes sur les autres : plis, failles inverses, chevauchements, nappes de charriage.",
+      notion: "Collision", src: "Cours, diapos 55 à 59 · BO" },
+    { id: "GEO2-q15", n: 1, q: "Qu'appelle-t-on la paléogéographie ?",
+      bonne: "La reconstitution de la position des continents et des océans au cours des temps géologiques", faux: ["L'étude de la répartition actuelle des fossiles et des êtres vivants à la surface du globe", "La datation relative des roches sédimentaires grâce aux fossiles qu'elles contiennent", "La cartographie détaillée du relief actuel des fonds océaniques et des continents"],
+      expl: "La paléogéographie reconstitue la géographie passée de la Terre. Elle montre une alternance de réunions de continents (collisions) et de fragmentations (rifts).",
+      notion: "Paléogéographie", src: "Cours, diapo 61 · BO" },
+
+    { id: "GEO2-q16", n: 2, q: "Pourquoi ne trouve-t-on pas de fonds océaniques de plus de 200 millions d'années ?",
+      bonne: "En vieillissant, la lithosphère océanique refroidit, devient plus dense et s'enfonce en subduction", faux: ["En vieillissant, la lithosphère océanique se réchauffe, devient moins dense et fond sous les dorsales", "Les fonds océaniques plus anciens ont tous été recouverts par des continents et des sédiments", "Les fonds océaniques plus anciens ont été entièrement détruits par l'érosion sous-marine"],
+      expl: "La lithosphère océanique se refroidit en s'éloignant de la dorsale : sa densité augmente, et elle finit recyclée dans le manteau par subduction. Les continents, eux, conservent des roches très anciennes.",
+      notion: "Âge des roches", src: "Cours, diapos 4 et 7" },
+    { id: "GEO2-q17", n: 2, q: "Que révèle la présence de roches continentales d'âges très variés ?",
+      bonne: "Une succession d'épisodes de subduction et de collision : des orogenèses successives", faux: ["Un seul épisode de formation de tous les continents, il y a environ 4 milliards d'années", "Une formation continue et régulière des roches continentales au niveau des dorsales", "Le recyclage permanent et complet de la croûte continentale dans le manteau"],
+      expl: "De nouvelles roches continentales se forment surtout en zone de subduction (magmatisme) et dans les chaînes de collision (granites d'anatexie). Des âges variés témoignent donc d'orogenèses successives.",
+      notion: "Âge des roches", src: "Cours, diapos 8 et 9 · BO" },
+    { id: "GEO2-q18", n: 2, q: "Comment se forment les failles normales et les blocs basculés d'une marge passive ?",
+      bonne: "Par des contraintes extensives qui amincissent puis fracturent la croûte continentale", faux: ["Par des contraintes compressives qui raccourcissent et épaississent la croûte continentale", "Par la fusion partielle de la croûte continentale au niveau d'une dorsale", "Par le poids des sédiments qui s'accumulent peu à peu au fond de l'océan"],
+      expl: "Lors du rifting, la croûte continentale est étirée : elle s'amincit et se fragmente en blocs basculés séparés par des failles normales. Ces structures restent ensuite de part et d'autre de l'océan.",
+      notion: "Marges passives", src: "Cours, diapo 26 · BO" },
+    { id: "GEO2-q19", n: 2, q: "Sur une marge passive, pourquoi certains sédiments sont-ils disposés « en éventail » ?",
+      bonne: "Ils se sont déposés pendant le basculement des blocs", faux: ["Ils se sont déposés avant le basculement des blocs", "Ils se sont déposés après le basculement des blocs", "Ils ont été plissés lors de la collision qui a suivi"],
+      expl: "Pendant que le bloc bascule, les couches qui se déposent sont plus épaisses contre la faille : elles s'ouvrent en éventail. Les sédiments plus anciens sont basculés en bloc, les plus récents restent horizontaux.",
+      notion: "Marges passives", src: "Cours, diapo 26" },
+    { id: "GEO2-q20", n: 2, q: "Pourquoi les ophiolites sont-elles considérées comme des sutures ?",
+      bonne: "Elles marquent la limite entre deux blocs continentaux, là où un océan s'est refermé", faux: ["Elles marquent l'endroit où un continent s'est fracturé pour former un rift", "Elles marquent l'emplacement d'une ancienne dorsale encore active aujourd'hui sous la chaîne", "Elles marquent la limite entre la croûte continentale et le manteau sous-jacent"],
+      expl: "Les ophiolites sont des lambeaux de l'océan refermé, coincés entre les deux continents qui sont entrés en collision : elles jalonnent la « cicatrice » de l'océan disparu.",
+      notion: "Ophiolites", src: "Cours, diapo 33 · BO" },
+    { id: "GEO2-q21", n: 2, q: "Qu'appelle-t-on l'obduction ?",
+      bonne: "Le charriage d'une portion de lithosphère océanique sur un continent", faux: ["L'enfoncement d'une lithosphère océanique sous un continent", "La remontée d'un magma basaltique au niveau d'une dorsale océanique", "Le charriage d'une portion de continent sur un autre continent"],
+      expl: "Lors d'une obduction, un morceau de lithosphère océanique est poussé sur le continent au lieu de s'enfoncer sous lui : il échappe ainsi à la subduction. L'enfoncement sous le continent est la subduction.",
+      notion: "Ophiolites", src: "Cours, diapos 37 et 48 · BO" },
+    { id: "GEO2-q22", n: 2, q: "Par quels phénomènes des ophiolites peuvent-elles affleurer dans une chaîne de montagnes ?",
+      bonne: "Par obduction, ou par subduction suivie d'une exhumation", faux: ["Par subduction seule, sans aucune remontée ultérieure", "Par la formation d'une nouvelle dorsale au milieu de la chaîne", "Par l'érosion d'un fond océanique encore en expansion"],
+      expl: "Soit la lithosphère océanique est charriée sur le continent (obduction), soit elle est entraînée en subduction puis ramenée en surface (exhumation) lors de la collision.",
+      notion: "Ophiolites", src: "Cours, diapo 48 · BO" },
+    { id: "GEO2-q23", n: 2, q: "Pourquoi les métagabbros du faciès schiste vert contiennent-ils des minéraux hydratés ?",
+      bonne: "Ils ont été transformés au contact de l'eau de mer près de la dorsale", faux: ["Ils ont été transformés en profondeur, dans la zone de subduction", "Ils ont été transformés par la chaleur d'un granite lors de la collision", "Ils ont cristallisé directement à partir d'un magma riche en eau"],
+      expl: "Près de la dorsale, la lithosphère qui s'éloigne refroidit et s'hydrate au contact de l'eau de mer : c'est le métamorphisme hydrothermal. Il donne des minéraux verts hydratés (chlorite, actinote, hornblende).",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 40, 47 et 48" },
+    { id: "GEO2-q24", n: 2, q: "Pourquoi le métamorphisme de subduction est-il de haute pression et basse température (HP-BT) ?",
+      bonne: "La lithosphère plongeante, froide, s'enfonce plus vite qu'elle ne se réchauffe", faux: ["La lithosphère plongeante est fortement chauffée par la fusion du manteau sus-jacent", "La pression diminue avec la profondeur dans une zone de subduction", "La lithosphère plongeante est réchauffée par la dorsale toute proche"],
+      expl: "En profondeur, la pression augmente vite. La plaque plongeante, froide, ne se réchauffe que lentement : ses roches subissent de fortes pressions à des températures relativement basses.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 47 et 48" },
+    { id: "GEO2-q25", n: 2, q: "Quelles sont les conséquences des chevauchements et des nappes de charriage sur la croûte continentale ?",
+      bonne: "Un raccourcissement et un épaississement de la croûte continentale", faux: ["Un étirement et un amincissement de la croûte continentale", "Une fragmentation de la croûte continentale en blocs basculés", "Une fusion complète et rapide de la croûte continentale épaissie"],
+      expl: "En empilant des écailles de croûte les unes sur les autres, la collision raccourcit et épaissit la croûte continentale. Elle peut aussi ramener en surface des roches très profondes.",
+      notion: "Collision", src: "Cours, diapos 57 et 59 · BO" },
+    { id: "GEO2-q26", n: 2, q: "Qu'appelle-t-on parfois le « cycle de Wilson » ?",
+      bonne: "L'alternance de réunions de continents en supercontinents et de fragmentations", faux: ["L'alternance de périodes glaciaires et de périodes plus chaudes à l'échelle du globe", "La succession des étages d'une échelle stratigraphique de référence", "La désintégration régulière d'un élément radioactif au cours du temps"],
+      expl: "La dynamique des plaques alterne des périodes de réunion des continents (collisions, comme la Pangée à la fin du Paléozoïque) et des périodes de fragmentation (rifts, nouvelles dorsales).",
+      notion: "Paléogéographie", src: "Cours, diapo 61 · BO" },
+    { id: "GEO2-q27", n: 2, fig: {id:"GEO2-f01", letters:{}, show:[1,2,3,4,5,6,7]}, q: "Sur ce schéma du cycle orogénique, quelle étape permet de revenir au point de départ ?",
+      bonne: "L'érosion de la chaîne, qui redonne une croûte continentale stable", faux: ["La collision, qui redonne directement une croûte continentale stable", "Le rift continental, qui referme l'océan entre les deux continents", "La subduction, qui détruit la croûte continentale de la chaîne"],
+      expl: "Après la collision, la chaîne de montagnes est démantelée, notamment par l'érosion : on retrouve une croûte continentale stable, et un nouveau cycle peut commencer.",
+      notion: "Cycle orogénique", src: "D'après votre diapo 13" },
+
+    { id: "GEO2-q28", n: 3, q: "Dans les Alpes occidentales, des failles recoupent le socle et le Trias ; les sédiments du Jurassique inférieur et moyen sont en éventail ; ceux du Jurassique supérieur sont horizontaux. Quand l'océan alpin a-t-il commencé à s'ouvrir ?",
+      bonne: "Au Jurassique inférieur et moyen", faux: ["Au Trias", "Au Jurassique supérieur", "Au Crétacé inférieur"],
+      expl: "Les failles sont postérieures au Trias qu'elles recoupent ; les dépôts en éventail datent le basculement (Jurassique inférieur et moyen) ; les dépôts horizontaux du Jurassique supérieur se sont déposés après. Le rifting date donc du Jurassique inférieur et moyen.",
+      notion: "Marges passives", src: "Cours, diapos 18, 23 et 26" },
+    { id: "GEO2-q29", n: 3, q: "Un géologue trouve, dans une chaîne de montagnes, des blocs basculés séparés par des failles normales et recouverts de sédiments marins. Que peut-il en conclure ?",
+      bonne: "Un océan s'est ouvert à cet endroit avant la formation de la chaîne", faux: ["Une collision est en cours à cet endroit, sans aucun océan auparavant", "La région n'a jamais été recouverte par la mer", "Un rift est actuellement actif sous la chaîne de montagnes"],
+      expl: "Failles normales et blocs basculés sont des marques de distension typiques d'une marge passive. Les retrouver dans une chaîne témoigne de l'ouverture passée d'un océan, refermé ensuite.",
+      notion: "Marges passives", src: "Cours, diapo 26 · BO" },
+    { id: "GEO2-q30", n: 3, q: "Des basaltes en coussins, des gabbros et des serpentinites affleurent à 2 650 m d'altitude, au Chenaillet. Que peut-on en déduire ?",
+      bonne: "Un océan s'est refermé et des lambeaux de sa lithosphère ont été portés sur le continent", faux: ["Une dorsale océanique est actuellement active sous le massif des Alpes", "Ces roches sont des roches continentales qui ressemblent seulement à des roches océaniques", "Le niveau de la mer était autrefois situé à 2 650 m au-dessus de l'actuel"],
+      expl: "Cette association est caractéristique de la lithosphère océanique : c'est une ophiolite. Sa présence en altitude témoigne de la fermeture d'un océan, suivie de la collision des continents.",
+      notion: "Ophiolites", src: "Cours, diapos 29, 33 et 52 · BO" },
+    { id: "GEO2-q31", n: 3, q: "Le métagabbro du Chenaillet contient de l'actinote et de la hornblende, mais ni glaucophane ni jadéite. Quelle histoire peut-on en déduire ?",
+      bonne: "Il a subi le métamorphisme hydrothermal, puis a été charrié sur le continent sans subduction", faux: ["Il a été entraîné en subduction très profonde, puis exhumé rapidement lors de la collision", "Il n'a subi aucune transformation depuis sa formation à la dorsale océanique", "Il a été transformé par la chaleur d'un granite mis en place lors de la collision"],
+      expl: "Actinote et hornblende sont des minéraux verts hydratés du métamorphisme hydrothermal. L'absence de minéraux de haute pression montre qu'il n'est pas passé par la subduction : il a été obducté.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 40, 48 et 50" },
+    { id: "GEO2-q32", n: 3, q: "Le métagabbro du Queyras contient de la glaucophane, celui du Mont Viso de la jadéite et du grenat. Que peut-on en déduire ?",
+      bonne: "Les deux ont été en subduction, celui du Mont Viso plus profondément", faux: ["Les deux ont été en subduction, celui du Queyras plus profondément", "Les deux ont subi uniquement le métamorphisme hydrothermal près de la dorsale", "Celui du Mont Viso a été chauffé par un magma, celui du Queyras non"],
+      expl: "Glaucophane (schiste bleu) et jadéite + grenat (éclogite) témoignent du métamorphisme HP-BT de subduction. Le faciès éclogite correspond à des pressions plus fortes, donc à un enfouissement plus profond.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 41, 42 et 46 à 48" },
+    { id: "GEO2-q33", n: 3, fig: {id:"GEO2-f04", letters:{}, show:[3,4,5]}, q: "Sur ce diagramme, le chemin G2 → G3 → G4 montre surtout une forte hausse de pression pour une hausse modérée de température. Dans quel contexte ces roches se sont-elles transformées ?",
+      bonne: "Une zone de subduction", faux: ["Une dorsale océanique", "Un rift continental", "Une marge passive"],
+      expl: "Une forte hausse de pression traduit un enfouissement ; une température qui reste relativement basse indique que la roche suit une plaque froide qui plonge : c'est le métamorphisme HP-BT des zones de subduction.",
+      notion: "Métamorphisme des ophiolites", src: "Cours, diapos 46 et 47 · Conditions P-T : Monviso et Queyras, littérature scientifique (voir rapport)" },
+    { id: "GEO2-q34", n: 3, q: "Au col du Lautaret, des terrains du Trias reposent sur des terrains du Crétacé supérieur, eux-mêmes sur de l'Éo-Oligocène, le long d'une faille. Que peut-on en déduire ?",
+      bonne: "Un chevauchement s'est produit après l'Oligocène", faux: ["Un chevauchement s'est produit avant le Crétacé", "Les couches se sont déposées dans cet ordre, sans déformation", "Une faille normale s'est formée pendant l'ouverture de l'océan"],
+      expl: "Un terrain ancien sur un terrain plus récent contredit le principe de superposition : il a été charrié le long d'une faille inverse. Comme le chevauchement affecte l'Éo-Oligocène, il lui est postérieur (principe de recoupement).",
+      notion: "Collision", src: "Cours, diapos 56 et 57" },
+    { id: "GEO2-q35", n: 3, q: "À Sassenage, un pli et un chevauchement affectent des calcaires du Crétacé supérieur (Sénonien). Que peut-on dire de leur âge ?",
+      bonne: "Ils sont postérieurs au Crétacé supérieur", faux: ["Ils sont antérieurs au Crétacé supérieur", "Ils sont exactement du même âge que ces calcaires", "On ne peut rien en dire sans datation absolue"],
+      expl: "D'après le principe de recoupement, une déformation est postérieure aux roches qu'elle affecte : le pli et le chevauchement sont postérieurs au Crétacé, ce qui est cohérent avec une collision au Cénozoïque.",
+      notion: "Collision", src: "Cours, diapo 54" }
+  ],
+  cartes: [
+    { id: "GEO2-c01", t: "Définition", q: "Qu'est-ce qu'un cycle orogénique ?", a: "La formation puis le démantèlement d'une chaîne de montagnes.", plus: "Rift, océan, subduction, collision, érosion.", src: "Cours, diapos 12 et 13 · BO" },
+    { id: "GEO2-c02", t: "Définition", q: "Qu'est-ce qu'une ceinture orogénique ?", a: "Les chaînes formées lors d'un même cycle orogénique.", plus: "Ex : ceinture alpine (Alpes, Himalaya…).", src: "Cours, diapos 11 et 12 · BO" },
+    { id: "GEO2-c03", t: "Notion", q: "Pourquoi les continents ont-ils des âges variés ?", a: "Ils portent les traces d'orogenèses successives.", plus: "Fonds océaniques : moins de 200 Ma.", src: "Cours, diapos 6 à 9 · BO" },
+    { id: "GEO2-c04", t: "Structures", q: "Quelles marques porte une marge passive ?", a: "Failles normales et blocs basculés.", plus: "Marques de distension, avant l'accrétion océanique.", src: "Cours, diapo 26 · BO" },
+    { id: "GEO2-c05", t: "Notion", q: "Qu'est-ce qu'un rift continental ?", a: "Le stade initial de la fragmentation d'un continent.", plus: "Ex actuel : rift d'Assal, en Afar.", src: "Cours, diapos 25 et 26 · BO" },
+    { id: "GEO2-c06", t: "Définition", q: "Qu'est-ce qu'une ophiolite ?", a: "Un fragment de lithosphère océanique dans une chaîne.", plus: "Serpentinite, métagabbro, basalte (+ radiolarites).", src: "Cours, diapo 33 · BO" },
+    { id: "GEO2-c07", t: "Notion", q: "Que marquent les ophiolites dans une chaîne ?", a: "Une suture : un océan refermé avant la collision.", src: "Cours, diapo 33 · BO" },
+    { id: "GEO2-c08", t: "Notion", q: "Comment des ophiolites arrivent-elles en surface ?", a: "Par obduction, ou subduction puis exhumation.", src: "Cours, diapo 48 · BO" },
+    { id: "GEO2-c09", t: "Métamorphisme", q: "Que révèle un métagabbro du faciès schiste vert ?", a: "Un métamorphisme hydrothermal, près de la dorsale.", plus: "Minéraux verts hydratés : chlorite, actinote, hornblende.", src: "Cours, diapo 48" },
+    { id: "GEO2-c10", t: "Métamorphisme", q: "Que révèlent les faciès schiste bleu et éclogite ?", a: "Un métamorphisme HP-BT de subduction.", plus: "Schiste bleu : glaucophane ; éclogite : jadéite + grenat.", src: "Cours, diapo 48" },
+    { id: "GEO2-c11", t: "Structures", q: "Quelles marques laisse une collision ?", a: "Plis, failles inverses, chevauchements, nappes.", plus: "Croûte continentale raccourcie et épaissie.", src: "Cours, diapo 59 · BO" },
+    { id: "GEO2-c12", t: "Schéma", fig: "GEO2-f01", q: "Légende les étapes du cycle orogénique.", a: "Continent stable, rift, océan, subduction, fermeture, collision, érosion.", src: "D'après votre diapo 13" },
+    { id: "GEO2-c13", t: "Schéma", fig: "GEO2-f02", q: "Légende cette coupe de marge passive.", a: "Failles normales, blocs basculés, sédiments avant, pendant (éventail) et après.", src: "Coupe originale · Cours, diapos 23 et 26" },
+    { id: "GEO2-c14", t: "Schéma", fig: "GEO2-f03", q: "Légende la séquence ophiolitique.", a: "Radiolarites, basaltes, gabbros (croûte), péridotites (manteau).", src: "D'après votre diapo 34" },
+    { id: "GEO2-c15", t: "Schéma", fig: "GEO2-f04", q: "Légende ce diagramme pression-température.", a: "G1 → G2 : hydrothermal ; G2 → G4 : subduction (SB puis éclogite).", src: "Diagramme simplifié · Cours, diapos 46 et 47" }
+  ]
+});
+
+CHAPITRES.push({
+  id: "CLI1",
+  partie: "Les climats de la Terre : comprendre le passé pour agir aujourd'hui et demain",
+  partieCourt: "Climat",
+  court: "Ch. 1 · Reconstituer et comprendre les variations climatiques passées",
+  titre: "Les climats de la Terre · Chapitre 1 : Reconstituer et comprendre les variations climatiques passées",
+  figs: {
+    "CLI1-f01": { titre: "Le fractionnement des isotopes de l'oxygène en période froide", vb: "0 0 400 325",
+      labels: {1:"Évaporation", 2:"Océan enrichi en ¹⁸O", 3:"Vapeur appauvrie en ¹⁸O", 4:"Précipitations : perte d'¹⁸O", 5:"Glace : δ¹⁸O faible"},
+      draw: (L,A,H)=>{
+        const cloud=(x,y)=>`<g class="cloud"><ellipse cx="${x-16}" cy="${y+4}" rx="16" ry="11"/><ellipse cx="${x+14}" cy="${y+4}" rx="18" ry="12"/><ellipse cx="${x}" cy="${y-6}" rx="18" ry="13"/></g>`;
+        const rain=(x,y1,y2)=>{let s="";[-12,0,12].forEach((dx,i)=>{for(let y=y1+(i%2)*8;y<y2;y+=16)s+=`<line class="rain" x1="${x+dx}" y1="${y}" x2="${x+dx-2}" y2="${y+7}"/>`;});return s;};
+        let s=`<polygon class="sea" points="0,250 172,250 120,290 0,290"/>`;
+        s+=`<polygon class="land" points="120,290 400,290 400,190 250,190"/>`;
+        s+=`<polygon class="ice" points="290,190 400,190 400,158 330,163"/>`;
+        s+=cloud(80,122)+cloud(205,100)+cloud(340,82);
+        s+=rain(205,118,160);[[333,108],[347,122],[358,104],[338,136],[352,148],[328,152]].forEach(q=>{s+=`<text class="snow" x="${q[0]}" y="${q[1]}">*</text>`;});
+        s+=`<line class="arB" x1="80" y1="240" x2="80" y2="148" marker-end="url(#ah)"/>`;
+        s+=A([112,116],[176,104],0)+A([236,96],[306,86],0);
+        s+=H.t(144,98,"vents")+H.t(271,78,"vents");
+        s+=H.t(8,24,"Période froide","start");
+        s+=`<line class="ln" x1="330" y1="46" x2="338" y2="64"/><line class="ln" x1="70" y1="296" x2="70" y2="272"/><line class="ln" x1="330" y1="296" x2="352" y2="180"/>`;
+        s+=L(1,90,238,"start")+L(2,6,314,"start")+L(3,396,40,"end")+L(4,195,182)+L(5,330,314);
+        return s;
+      } },
+    "CLI1-f02": { titre: "Entrée en glaciation : cause orbitale et rétroactions positives", vb: "0 0 420 370",
+      labels: {1:"Baisse de l'obliquité", 2:"Étés plus frais", 3:"Accumulation de glace", 4:"Albédo plus fort", 5:"Refroidissement", 6:"CO₂ plus soluble", 7:"Effet de serre réduit"},
+      draw: (L,A,H)=>{
+        const B={1:[210,30,180],2:[210,85,140],3:[210,140,190],4:[90,205,150],5:[210,270,150],6:[330,205,150],7:[330,330,175]};
+        let s="";
+        Object.keys(B).forEach(k=>{const b=B[k];s+=`<rect class="box" x="${b[0]-b[2]/2}" y="${b[1]-16}" width="${b[2]}" height="32" rx="8"/>`;});
+        s+=A([210,46],[210,69],0)+A([210,101],[210,124],0);
+        s+=A([165,156],[115,189],0)+A([115,221],[168,254],0)+A([210,254],[210,156],0);
+        s+=A([255,256],[310,221],0)+A([330,221],[330,314],0)+A([290,318],[245,286],0);
+        s+=`<circle class="loop" cx="180" cy="205" r="11"/><text class="loopt" x="180" y="210" text-anchor="middle">+</text>`;
+        s+=`<circle class="loop" cx="306" cy="270" r="11"/><text class="loopt" x="306" y="275" text-anchor="middle">+</text>`;
+        s+=H.t(8,364,"+ : rétroaction positive (amplification)","start");
+        Object.keys(B).forEach(k=>{const b=B[k];s+=L(+k,b[0],b[1]+5);});
+        return s;
+      } }
+  },
+  schemas: [
+    { id: "CLI1-s01", fig: "CLI1-f01", titre: "Le thermomètre isotopique des glaces",
+      consigne: "Dessine le trajet de l'eau de l'océan jusqu'à une calotte polaire en période froide et montre comment évolue la teneur en ¹⁸O.",
+      criteres: ["L'évaporation : l'¹⁸O, plus lourd, s'évapore moins facilement, donc la vapeur est appauvrie en ¹⁸O", "Le transport de la vapeur vers le pôle (vents)", "Des précipitations en route, qui emportent préférentiellement l'¹⁸O : la vapeur restante s'appauvrit", "Des chutes de neige sur la calotte, qui forment une glace très appauvrie en ¹⁸O : δ¹⁸O faible", "Un océan enrichi en ¹⁸O, car le ¹⁶O est stocké dans les calottes", "Un titre et des légendes"],
+      src: "D'après vos diapos 40 et 42" },
+    { id: "CLI1-s02", fig: "CLI1-f02", titre: "Les rétroactions de l'entrée en glaciation",
+      consigne: "Construis un schéma fonctionnel qui part d'une baisse de l'obliquité et montre les deux boucles de rétroaction positive qui conduisent à une glaciation.",
+      criteres: ["La cause de départ : une baisse de l'obliquité (saisons moins contrastées)", "Des étés plus frais : la glace formée en hiver ne fond plus entièrement", "Boucle 1 : plus de glace, albédo plus fort, moins d'énergie absorbée, refroidissement, encore plus de glace", "Boucle 2 : refroidissement, CO₂ plus soluble dans l'océan, moins de CO₂ dans l'atmosphère, effet de serre réduit, refroidissement", "Les deux boucles identifiées comme des rétroactions positives (amplificatrices)", "Des flèches orientées et un titre"],
+      src: "D'après vos diapos 59 à 61" }
+  ],
+  qcm: [
+    // Compétence (champ n) : 1 = Restitution, 2 = Compréhension, 3 = Raisonnement
+    { id: "CLI1-q01", n: 1, q: "De combien la température moyenne de la Terre a-t-elle augmenté depuis 150 ans environ ?",
+      bonne: "D'un peu plus de 1 °C", faux: ["D'environ 0,1 °C seulement", "D'environ 5 °C", "D'environ 10 °C"],
+      expl: "Depuis 150 ans environ, la température moyenne de la Terre a augmenté d'un peu plus de 1 °C, et ce réchauffement s'accélère.",
+      notion: "Climat actuel", src: "Cours, diapo 27 · BO" },
+    { id: "CLI1-q02", n: 1, q: "Qu'est-ce qui distingue le climat de la météo ?",
+      bonne: "Le climat se définit sur un long intervalle de temps, la météo est instantanée", faux: ["Le climat concerne uniquement les températures, la météo les précipitations", "Le climat se mesure en altitude, la météo au niveau du sol, sous abri", "Le climat est toujours local, la météo concerne la planète entière"],
+      expl: "La météo décrit le temps qu'il fait à un instant donné. Le climat se fonde sur l'accumulation de données météorologiques sur un long intervalle de temps.",
+      notion: "Climat actuel", src: "Cours, diapo 4 · BO (acquis antérieurs)" },
+    { id: "CLI1-q03", n: 1, q: "Qu'appelle-t-on une glaciation ?",
+      bonne: "Une période où la baisse des températures planétaires étend largement les calottes glaciaires", faux: ["Une période où les glaciers de montagne avancent pendant un hiver particulièrement froid et neigeux", "Une période où la hausse des températures fait fondre l'essentiel des calottes glaciaires", "Une période où la glace recouvre uniquement les océans des régions polaires"],
+      expl: "Une glaciation est une période où la baisse planétaire des températures conduit à une vaste extension des calottes glaciaires. Un hiver froid relève de la météo, pas du climat.",
+      notion: "Glaciations du Quaternaire", src: "BO · Cours, diapo 50" },
+    { id: "CLI1-q04", n: 1, q: "Quand a eu lieu la dernière glaciation ?",
+      bonne: "Entre −120 000 et −11 000 ans environ", faux: ["Entre −1 200 000 et −110 000 ans environ", "Entre −12 000 et −1 100 ans environ", "Entre −300 et −150 millions d'années environ"],
+      expl: "La dernière glaciation s'étend d'environ −120 000 à −11 000 ans, à la fin du Pléistocène. Depuis le début de l'Holocène, nous sommes dans une période interglaciaire. Entre −300 et −150 Ma, on est loin du Quaternaire.",
+      notion: "Glaciations du Quaternaire", src: "BO · Cours, diapo 50" },
+    { id: "CLI1-q05", n: 1, q: "Sur quelle durée les carottes de glace antarctiques montrent-elles une alternance de périodes glaciaires et interglaciaires ?",
+      bonne: "Sur les 800 000 dernières années", faux: ["Sur les 8 000 dernières années", "Sur les 80 millions d'années du Cénozoïque", "Sur les 800 millions d'années du Phanérozoïque"],
+      expl: "Les rapports isotopiques des carottes polaires antarctiques (et des sédiments océaniques) montrent une alternance de périodes glaciaires et interglaciaires durant les 800 000 dernières années, avec une période d'environ 100 000 ans.",
+      notion: "Thermomètre isotopique", src: "Cours, diapos 39 et 50 · BO" },
+    { id: "CLI1-q06", n: 1, q: "Que mesure le δ¹⁸O d'un échantillon ?",
+      bonne: "L'écart de son rapport ¹⁸O/¹⁶O à celui d'une référence", faux: ["La quantité totale d'oxygène qu'il contient", "Sa teneur en oxygène radioactif", "Le rapport entre l'oxygène et le carbone qu'il contient"],
+      expl: "Le δ¹⁸O compare le rapport ¹⁸O/¹⁶O de l'échantillon à celui d'une référence (l'eau de mer moyenne), en ‰. Les deux isotopes sont stables : ce n'est pas une méthode de datation radioactive.",
+      notion: "Thermomètre isotopique", src: "Cours, diapo 38" },
+    { id: "CLI1-q07", n: 1, q: "Dans une carotte de glace polaire, que signifie un δ¹⁸O faible ?",
+      bonne: "Que le climat était froid", faux: ["Que le climat était chaud", "Que la glace s'est formée très rapidement", "Que la glace contenait peu d'eau liquide"],
+      expl: "Plus il fait froid, plus la masse d'air perd de vapeur (et d'¹⁸O) pendant son trajet vers le pôle : la glace formée est très appauvrie en ¹⁸O. Le δ¹⁸O des glaces est un thermomètre : plus il est faible, plus le climat était froid.",
+      notion: "Thermomètre isotopique", src: "Cours, diapo 40" },
+    { id: "CLI1-q08", n: 1, q: "Quels pollens caractérisent un climat froid ?",
+      bonne: "Pin, bouleau, armoise et graminées", faux: ["Chêne, hêtre, noisetier et aulne", "Olivier, chêne vert et pin d'Alep", "Palmier, fougère arborescente et figuier"],
+      expl: "Pin, bouleau, armoise et graminées (Poacées) sont typiques des climats froids. Chêne, hêtre, noisetier et aulne caractérisent un climat tempéré.",
+      notion: "Indices du Quaternaire", src: "Cours, diapos 33, 35 et 37" },
+    { id: "CLI1-q09", n: 1, q: "Quels sont les trois paramètres orbitaux de Milankovitch ?",
+      bonne: "L'excentricité, l'obliquité et la précession", faux: ["L'albédo, l'excentricité et l'effet de serre", "La latitude, la longitude et l'altitude", "L'obliquité, la vitesse de rotation et la distance à la Lune"],
+      expl: "L'excentricité (forme de l'orbite), l'obliquité (inclinaison de l'axe) et la précession (direction de l'axe) varient périodiquement : ce sont les cycles de Milankovitch.",
+      notion: "Paramètres orbitaux", src: "Cours, diapo 66 · BO" },
+    { id: "CLI1-q10", n: 1, q: "Avec quelle période l'excentricité de l'orbite terrestre varie-t-elle ?",
+      bonne: "Environ 100 000 ans", faux: ["Environ 40 000 ans", "Environ 20 000 ans", "Environ 1 000 ans"],
+      expl: "Excentricité : environ 100 000 ans ; obliquité : environ 40 000 ans ; précession : environ 20 000 ans.",
+      notion: "Paramètres orbitaux", src: "Cours, diapo 66" },
+    { id: "CLI1-q11", n: 1, q: "Qu'appelle-t-on l'obliquité de la Terre ?",
+      bonne: "L'angle d'inclinaison de l'axe de rotation de la Terre", faux: ["La forme plus ou moins allongée de l'orbite terrestre autour du Soleil", "La direction vers laquelle pointe l'axe de rotation", "La distance moyenne entre la Terre et le Soleil"],
+      expl: "L'obliquité est l'angle d'inclinaison de l'axe de rotation : elle varie entre environ 22,1° et 24,5°, avec une période d'environ 40 000 ans. La forme de l'orbite est l'excentricité, la direction de l'axe la précession.",
+      notion: "Paramètres orbitaux", src: "Cours, diapos 59 et 66" },
+    { id: "CLI1-q12", n: 1, q: "Qu'est-ce que l'albédo d'une surface ?",
+      bonne: "La part de l'énergie lumineuse reçue qu'elle réfléchit", faux: ["La part de l'énergie lumineuse reçue qu'elle absorbe", "La quantité de chaleur qu'elle émet la nuit", "Sa capacité à retenir les gaz à effet de serre"],
+      expl: "Albédo = énergie réfléchie / énergie reçue, une valeur entre 0 et 1. La neige fraîche a un albédo élevé (0,75 à 0,9), la surface de la mer un albédo faible.",
+      notion: "Rétroactions", src: "Cours, diapos 56 et 60" },
+    { id: "CLI1-q13", n: 1, q: "Quelle importante glaciation le Paléozoïque a-t-il connue ?",
+      bonne: "Une glaciation au Carbonifère-Permien", faux: ["Une glaciation au Crétacé supérieur", "Une glaciation au début de l'Holocène", "Une glaciation au Trias inférieur"],
+      expl: "Des indices paléontologiques et géologiques, retrouvés sur plusieurs continents et à diverses paléolatitudes, révèlent une importante glaciation au Carbonifère-Permien. Le Crétacé est au contraire une période chaude.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapo 68 · BO" },
+    { id: "CLI1-q14", n: 1, q: "Quelle tendance climatique les sédiments marins montrent-ils à l'échelle du Cénozoïque ?",
+      bonne: "Une tendance générale au refroidissement", faux: ["Une tendance générale au réchauffement", "Une température restée stable", "Une alternance régulière tous les 100 000 ans, sans tendance"],
+      expl: "Le δ¹⁸O des tests de foraminifères montre une tendance générale à la baisse de la température moyenne du globe au Cénozoïque, nette depuis 30 millions d'années.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapos 70 et 71 · BO" },
+
+    { id: "CLI1-q15", n: 2, q: "Pourquoi le réchauffement actuel est-il attribué aux activités humaines ?",
+      bonne: "Elles libèrent en GES le carbone que la nature avait lentement piégé", faux: ["Elles augmentent fortement la puissance du rayonnement solaire reçu", "Elles diminuent la quantité de vapeur d'eau dans l'atmosphère", "Elles augmentent l'albédo de la surface de la Terre"],
+      expl: "Combustibles fossiles, déforestation, production de ciment… libèrent sous forme de CO₂ et de CH₄ du carbone piégé dans la lithosphère et la biosphère : le cycle biogéochimique du carbone est perturbé.",
+      notion: "Climat actuel", src: "Cours, diapo 27 · BO" },
+    { id: "CLI1-q16", n: 2, q: "Pourquoi les variations de la puissance solaire n'expliquent-elles pas le réchauffement actuel ?",
+      bonne: "Elles sont trop faibles : entre 1 360 et 1 362 W·m⁻² environ", faux: ["Elles sont trop fortes : le Soleil devrait faire fondre les calottes", "Le Soleil ne fournit qu'une part négligeable de l'énergie de surface", "La puissance solaire reçue a fortement augmenté depuis 1850"],
+      expl: "Le Soleil est bien la source principale d'énergie de la surface, mais sa puissance ne varie que de 1 360 à 1 362 W·m⁻² environ, au rythme des cycles solaires : un facteur négligeable face au réchauffement observé.",
+      notion: "Climat actuel", src: "Cours, diapos 8 et 9" },
+    { id: "CLI1-q17", n: 2, q: "Quelle est la conséquence de la dissolution du CO₂ atmosphérique dans l'océan ?",
+      bonne: "Le pH baisse, ce qui gêne les organismes à coquille ou squelette calcaire", faux: ["Le pH augmente, ce qui favorise la formation des récifs de coraux", "La température de l'eau baisse, ce qui favorise le développement du plancton", "La salinité augmente, ce qui gêne les poissons venus des eaux douces"],
+      expl: "Le CO₂ dissous forme des ions hydrogénocarbonate et libère des ions H⁺ : le pH baisse (acidification). Les ions carbonate se raréfient, ce qui gêne la fabrication du calcaire (coquilles, coraux).",
+      notion: "Climat actuel", src: "Cours, diapos 17 et 22" },
+    { id: "CLI1-q18", n: 2, q: "Pourquoi des moraines et des blocs erratiques, loin des glaciers actuels, indiquent-ils un climat plus froid ?",
+      bonne: "Aujourd'hui, seuls les glaciers déposent ce type de dépôts", faux: ["Ces dépôts se forment aujourd'hui dans les rivières des régions chaudes", "Ces dépôts se forment uniquement lors des éruptions volcaniques", "Ces dépôts ne se forment que sur les côtes, lors des tempêtes"],
+      expl: "D'après le principe d'actualisme, seuls les glaciers déposent aujourd'hui des moraines et des blocs erratiques : là où on en trouve, il y avait un glacier, donc un climat plus froid.",
+      notion: "Indices du Quaternaire", src: "Cours, diapo 47" },
+    { id: "CLI1-q19", n: 2, q: "Pourquoi la vapeur d'eau qui quitte l'océan est-elle appauvrie en ¹⁸O ?",
+      bonne: "L'¹⁸O, plus lourd que le ¹⁶O, s'évapore moins facilement", faux: ["L'¹⁸O, plus léger que le ¹⁶O, reste piégé dans l'eau de mer", "L'¹⁸O est radioactif et se désintègre pendant l'évaporation", "L'¹⁸O est consommé par le plancton à la surface de l'océan"],
+      expl: "L'¹⁸O est plus lourd : il s'évapore moins facilement et se condense plus facilement que le ¹⁶O. La vapeur issue de l'océan est donc appauvrie en ¹⁸O (δ¹⁸O négatif).",
+      notion: "Thermomètre isotopique", src: "Cours, diapo 40" },
+    { id: "CLI1-q20", n: 2, q: "Pendant son trajet vers le pôle, pourquoi la vapeur s'appauvrit-elle encore en ¹⁸O ?",
+      bonne: "À chaque précipitation, la pluie emporte préférentiellement l'¹⁸O", faux: ["À chaque précipitation, la pluie emporte préférentiellement le ¹⁶O", "La vapeur se charge en ¹⁶O au contact des continents", "Le vent sépare les deux isotopes selon leur charge électrique"],
+      expl: "En se refroidissant, la masse d'air se condense en partie. L'¹⁸O se condensant plus facilement, la pluie l'emporte préférentiellement : la vapeur restante s'appauvrit en ¹⁸O, d'autant plus que le trajet est froid.",
+      notion: "Thermomètre isotopique", src: "Cours, diapo 40" },
+    { id: "CLI1-q21", n: 2, fig: {id:"CLI1-f01", letters:{}, show:[1,2,3,4,5]}, q: "Sur ce schéma, en période froide, pourquoi l'océan est-il enrichi en ¹⁸O ?",
+      bonne: "Le ¹⁶O, évaporé en priorité, est stocké dans les calottes glaciaires", faux: ["L'¹⁸O est produit dans l'océan par le froid", "Le ¹⁶O se transforme peu à peu en ¹⁸O au contact de la glace", "Les pluies apportent beaucoup d'¹⁸O à l'océan en période froide"],
+      expl: "La vapeur emporte surtout du ¹⁶O, qui finit stocké sous forme de glace sur les continents. L'océan s'enrichit donc en ¹⁸O : son δ¹⁸O (et celui des foraminifères) est élevé en période glaciaire, à l'inverse de celui des glaces.",
+      notion: "Thermomètre isotopique", src: "D'après votre diapo 42" },
+    { id: "CLI1-q22", n: 2, q: "Pourquoi une baisse de l'obliquité peut-elle déclencher une entrée en glaciation ?",
+      bonne: "Les saisons sont moins contrastées : les étés frais ne font plus fondre la glace", faux: ["Les saisons sont plus contrastées : les hivers très froids forment beaucoup de glace", "La Terre s'éloigne du Soleil et reçoit moins d'énergie toute l'année", "L'axe de rotation pointe vers une autre étoile, moins lumineuse"],
+      expl: "Avec une obliquité faible, les étés sont frais : la glace formée en hiver ne fond pas entièrement et s'accumule d'année en année. Avec une obliquité forte, les étés chauds la font fondre.",
+      notion: "Paramètres orbitaux", src: "Cours, diapos 58 et 59" },
+    { id: "CLI1-q23", n: 2, q: "Pourquoi l'augmentation de l'albédo est-elle une rétroaction positive lors d'une entrée en glaciation ?",
+      bonne: "Plus de glace réfléchit plus d'énergie, ce qui accentue le refroidissement", faux: ["Plus de glace absorbe plus d'énergie, ce qui freine le refroidissement", "Plus de glace libère du CO₂, ce qui accentue le refroidissement", "Plus de glace réfléchit plus d'énergie, ce qui freine le refroidissement"],
+      expl: "La glace a un albédo élevé : plus il y en a, moins la Terre absorbe d'énergie, plus elle se refroidit… et plus la glace s'étend. Le phénomène s'amplifie lui-même : c'est une rétroaction positive.",
+      notion: "Rétroactions", src: "Cours, diapos 60 et 61 · BO" },
+    { id: "CLI1-q24", n: 2, q: "Lors d'un refroidissement, comment l'océan amplifie-t-il la baisse de température ?",
+      bonne: "Le CO₂ est plus soluble dans l'eau froide : l'effet de serre diminue", faux: ["Le CO₂ est moins soluble dans l'eau froide : l'effet de serre augmente", "L'eau froide libère de la vapeur d'eau : l'effet de serre augmente", "L'eau froide absorbe davantage le rayonnement solaire"],
+      expl: "Plus l'eau est froide, plus le CO₂ s'y dissout : le CO₂ atmosphérique diminue, l'effet de serre aussi, et le refroidissement s'accentue. C'est une deuxième rétroaction positive.",
+      notion: "Rétroactions", src: "Cours, diapos 60 et 61 · BO" },
+    { id: "CLI1-q25", n: 2, q: "Pourquoi les calottes peuvent-elles surtout s'étendre dans l'hémisphère Nord lors des glaciations ?",
+      bonne: "La plupart des continents s'y trouvent, et les calottes s'y forment sur la terre ferme", faux: ["L'hémisphère Nord est toujours plus éloigné du Soleil que l'hémisphère Sud, toute l'année", "L'hémisphère Nord ne reçoit pas de rayonnement solaire en été", "Les océans de l'hémisphère Nord sont plus salés et gèlent plus vite"],
+      expl: "Les masses continentales sont réparties de façon asymétrique, surtout dans l'hémisphère Nord : c'est là que de grandes calottes peuvent se former sur les continents et augmenter l'albédo.",
+      notion: "Rétroactions", src: "Cours, diapos 63 et 70 · BO" },
+    { id: "CLI1-q26", n: 2, q: "Comment l'altération des chaînes de montagnes fait-elle baisser la température globale ?",
+      bonne: "L'hydrolyse des minéraux consomme du CO₂ atmosphérique", faux: ["L'érosion libère du CO₂ piégé dans les roches", "Les montagnes bloquent une partie du rayonnement solaire", "L'altération des roches libère de la vapeur d'eau"],
+      expl: "L'altération chimique (hydrolyse) des minéraux des roches continentales consomme du CO₂ : sa concentration atmosphérique baisse, l'effet de serre diminue et la température baisse.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapos 68 et 70 · BO" },
+    { id: "CLI1-q27", n: 2, q: "Comment la fossilisation massive de végétaux au Carbonifère a-t-elle contribué à la glaciation ?",
+      bonne: "Le carbone stocké dans le charbon n'est plus rendu à l'atmosphère", faux: ["La décomposition des végétaux a libéré beaucoup de méthane", "Les forêts ont fortement augmenté l'albédo des continents", "Le charbon a absorbé le rayonnement solaire"],
+      expl: "Une partie du carbone fixé par la photosynthèse est enfouie et fossilisée (grands gisements de charbon) : le CO₂ atmosphérique diminue, l'effet de serre s'affaiblit.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapo 68 · BO" },
+    { id: "CLI1-q28", n: 2, q: "Pourquoi le Crétacé a-t-il connu un climat très chaud ?",
+      bonne: "Une forte activité des dorsales a libéré beaucoup de CO₂", faux: ["Une forte altération des chaînes de montagnes a consommé du CO₂", "Une augmentation de l'obliquité a réchauffé les étés pendant 70 Ma", "Une forte fossilisation de matière organique a libéré du CO₂"],
+      expl: "Lors de la fragmentation de la Pangée, l'activité des dorsales médio-océaniques a augmenté, libérant de grandes quantités de CO₂ : l'effet de serre s'est renforcé. La géodynamique interne semble principalement responsable.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapo 69 · BO" },
+
+    { id: "CLI1-q29", n: 3, q: "Dans une tourbière, à la limite Pléistocène-Holocène, les pollens d'armoise et de bouleau diminuent et ceux de chêne et de hêtre augmentent. Que peut-on en conclure ?",
+      bonne: "Le climat s'est réchauffé", faux: ["Le climat s'est refroidi", "Le climat est resté stable, seule la végétation a changé", "Le climat est devenu plus sec et plus froid"],
+      expl: "Les espèces de climat froid reculent au profit d'espèces de climat tempéré : d'après le principe d'actualisme, cela traduit un réchauffement, celui de la sortie de la dernière glaciation.",
+      notion: "Indices du Quaternaire", src: "Cours, diapos 36 et 37" },
+    { id: "CLI1-q30", n: 3, q: "Des peintures de la grotte Chauvet (Ardèche), datées d'environ 37 000 à 28 000 ans, montrent des rennes, des bisons et des mammouths. Quelle limite faut-il garder en tête pour en déduire le climat ?",
+      bonne: "L'actualisme ne s'applique pas au mammouth, espèce éteinte", faux: ["Les peintures sont trop récentes pour renseigner sur le climat", "Les animaux peints vivaient forcément très loin de la grotte", "Le renne vit aujourd'hui sous des climats chauds"],
+      expl: "On compare la faune peinte à celle des climats actuels : le renne et le bison vivent aujourd'hui sous des climats froids ou frais. Pour une espèce éteinte comme le mammouth, on ne peut pas appliquer l'actualisme directement.",
+      notion: "Indices du Quaternaire", src: "Cours, diapo 48" },
+    { id: "CLI1-q31", n: 3, q: "L'entrée de la grotte Cosquer, près de Marseille, se trouve aujourd'hui à 36 m sous la mer, mais elle a été fréquentée il y a plus de 19 000 ans. Que peut-on en déduire ?",
+      bonne: "Le niveau de la mer était plus bas, car beaucoup d'eau était stockée en glace", faux: ["Le niveau de la mer était plus haut, car les calottes avaient fondu", "La grotte s'est enfoncée de 36 m à cause d'un séisme récent", "Les hommes préhistoriques savaient plonger à 36 m de profondeur"],
+      expl: "L'entrée était émergée : la mer était au moins 36 m plus basse (environ 120 m au dernier maximum glaciaire, vers −21 000 ans). Cette eau était stockée sous forme de calottes sur les continents : le climat était plus froid.",
+      notion: "Indices du Quaternaire", src: "Cours, diapo 49" },
+    { id: "CLI1-q32", n: 3, q: "Une glace antarctique A a un δ¹⁸O de −55 ‰, une glace B de −50 ‰. Laquelle s'est formée sous le climat le plus froid ?",
+      bonne: "La glace A", faux: ["La glace B", "Les deux, car leurs δ¹⁸O sont négatifs", "Aucune des deux : le δ¹⁸O ne dépend pas du climat"],
+      expl: "−55 ‰ est plus faible que −50 ‰ : la glace A est plus appauvrie en ¹⁸O. Pour les glaces polaires, un δ¹⁸O plus faible traduit un climat plus froid.",
+      notion: "Thermomètre isotopique", src: "Cours, diapos 39 et 40" },
+    { id: "CLI1-q33", n: 3, q: "Au même moment, le δ¹⁸O des glaces polaires est au plus bas et celui des foraminifères océaniques au plus haut. Comment interpréter ces données ?",
+      bonne: "C'est une période glaciaire : les deux indices concordent", faux: ["C'est une période chaude : les deux indices concordent", "Les deux indices se contredisent : l'un des deux est faux", "C'est une période glaciaire dans l'hémisphère Sud seulement"],
+      expl: "En période froide, la glace est appauvrie en ¹⁸O (δ¹⁸O faible) tandis que l'océan, qui a perdu du ¹⁶O stocké dans les calottes, est enrichi en ¹⁸O (δ¹⁸O élevé). Les deux thermomètres varient en sens inverse et indiquent tous deux une glaciation.",
+      notion: "Thermomètre isotopique", src: "Cours, diapos 39 et 42 · BO" },
+    { id: "CLI1-q34", n: 3, q: "Sur 400 000 ans, la courbe de température de Vostok montre quatre maxima, espacés d'environ 100 000 ans. Avec quel paramètre orbital ce rythme coïncide-t-il ?",
+      bonne: "L'excentricité", faux: ["L'obliquité", "La précession", "La rotation de la Terre sur elle-même"],
+      expl: "Quatre cycles en 400 000 ans font une période d'environ 100 000 ans, celle de l'excentricité. L'obliquité (environ 40 000 ans) et la précession (environ 20 000 ans) produisent des oscillations plus courtes.",
+      notion: "Paramètres orbitaux", src: "Cours, diapos 52 et 66 · BO" },
+    { id: "CLI1-q35", n: 3, q: "Aujourd'hui, l'orbite de la Terre est presque circulaire. Que peut-on en déduire sur l'effet actuel de la précession sur le climat ?",
+      bonne: "Il est faible, car la distance au Soleil varie peu au cours de l'année", faux: ["Il est maximal, car la distance au Soleil varie beaucoup au cours de l'année", "Il est nul, car la précession s'est arrêtée", "Il est fort, car l'obliquité est maximale"],
+      expl: "La précession fixe le moment de l'année où la Terre est au plus près du Soleil. Si l'orbite est presque circulaire, cette distance varie peu : l'effet de la précession est faible.",
+      notion: "Paramètres orbitaux", src: "Cours, diapos 63 et 65" },
+    { id: "CLI1-q36", n: 3, q: "Des tillites (anciennes moraines) du Carbonifère-Permien affleurent aujourd'hui en Inde et en Afrique australe, à des latitudes tropicales ou subtropicales. Comment l'expliquer ?",
+      bonne: "Ces continents étaient alors situés près du pôle Sud", faux: ["Les tropiques étaient alors couverts de glace jusqu'à l'équateur", "Ces roches ont été transportées par des icebergs depuis l'Antarctique", "Ce ne sont pas des tillites, car il ne peut pas y avoir de glace aux tropiques"],
+      expl: "Il faut tenir compte de la paléolatitude : au Carbonifère-Permien, ces continents faisaient partie de la Pangée et se trouvaient près du pôle Sud. Au même moment, des charbons et des latérites se formaient près de l'équateur.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapos 68 et 72 · BO" },
+    { id: "CLI1-q37", n: 3, q: "Des feuilles fossiles du Crétacé ont un indice stomatique (proportion de stomates) très faible. Qu'en déduire ?",
+      bonne: "Le CO₂ atmosphérique était abondant et l'effet de serre important", faux: ["Le CO₂ atmosphérique était rare et l'effet de serre faible", "Le climat était sec, car les plantes perdaient très peu d'eau", "La photosynthèse était impossible à cette époque"],
+      expl: "Quand le CO₂ est abondant, les plantes en captent assez avec peu de stomates : un indice stomatique faible signe une grande disponibilité du CO₂, donc un effet de serre important, cohérent avec le climat chaud du Crétacé.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapo 69" },
+    { id: "CLI1-q38", n: 3, q: "Quel mécanisme commun explique le refroidissement du Carbonifère-Permien et celui du Cénozoïque ?",
+      bonne: "L'altération d'une grande chaîne de montagnes, qui a consommé du CO₂", faux: ["Une forte activité des dorsales, qui a libéré beaucoup de CO₂", "Une baisse durable de l'obliquité pendant des millions d'années", "Une diminution de la puissance du rayonnement solaire"],
+      expl: "Au Carbonifère-Permien, l'altération de la chaîne hercynienne ; au Cénozoïque, celle des chaînes formées au Tertiaire (orogenèse alpine). Dans les deux cas, l'hydrolyse des minéraux consomme du CO₂ et affaiblit l'effet de serre.",
+      notion: "Climats du Phanérozoïque", src: "Cours, diapos 68 et 70 · BO" }
+  ],
+  cartes: [
+    { id: "CLI1-c01", t: "Notion", q: "Quelle est la cause du réchauffement actuel ?", a: "Les GES émis par les activités humaines.", plus: "Cycle du carbone perturbé ; environ +1 °C en 150 ans.", src: "Cours, diapo 27 · BO" },
+    { id: "CLI1-c02", t: "Définition", q: "Qu'est-ce qu'une glaciation ?", a: "Une baisse planétaire des températures qui étend les calottes.", plus: "Dernière : −120 000 à −11 000 ans.", src: "BO · Cours, diapo 50" },
+    { id: "CLI1-c03", t: "Méthode", q: "Quels indices témoignent de la dernière glaciation ?", a: "Moraines, pollens, peintures rupestres, niveau marin bas.", plus: "Interprétés grâce au principe d'actualisme.", src: "Cours, diapos 31 à 50 · BO" },
+    { id: "CLI1-c04", t: "Notion", q: "Que signifie un δ¹⁸O faible dans la glace ?", a: "Un climat froid.", plus: "Thermomètre isotopique des glaces polaires.", src: "Cours, diapo 40 · BO" },
+    { id: "CLI1-c05", t: "Notion", q: "Que signifie un δ¹⁸O élevé dans l'océan ?", a: "Un climat froid : le ¹⁶O est stocké dans les calottes.", plus: "Sens inverse de celui des glaces.", src: "Cours, diapo 42" },
+    { id: "CLI1-c06", t: "Notion", q: "Quel rythme climatique depuis 800 000 ans ?", a: "Glaciaires et interglaciaires, tous les 100 000 ans environ.", plus: "Nous sommes en interglaciaire (Holocène).", src: "Cours, diapo 50 · BO" },
+    { id: "CLI1-c07", t: "Notion", q: "Quels sont les cycles de Milankovitch ?", a: "Excentricité (100 000 ans), obliquité (40 000), précession (20 000).", plus: "Ils modifient l'énergie reçue et le contraste des saisons.", src: "Cours, diapo 66 · BO" },
+    { id: "CLI1-c08", t: "Rétroaction", q: "Quelle rétroaction implique l'albédo ?", a: "Plus de glace, plus d'albédo, plus de refroidissement.", plus: "Rétroaction positive : elle amplifie.", src: "Cours, diapo 60 · BO" },
+    { id: "CLI1-c09", t: "Rétroaction", q: "Quelle rétroaction implique l'océan ?", a: "Eau froide, CO₂ plus soluble, effet de serre réduit.", plus: "Rétroaction positive : elle amplifie.", src: "Cours, diapo 60 · BO" },
+    { id: "CLI1-c10", t: "Mécanisme", q: "Pourquoi la glaciation du Carbonifère-Permien ?", a: "Altération hercynienne et fossilisation de charbon.", plus: "Deux pièges à CO₂ : l'effet de serre s'affaiblit.", src: "Cours, diapo 68 · BO" },
+    { id: "CLI1-c11", t: "Mécanisme", q: "Pourquoi le Crétacé était-il chaud ?", a: "Forte activité des dorsales : beaucoup de CO₂.", src: "Cours, diapo 69 · BO" },
+    { id: "CLI1-c12", t: "Mécanisme", q: "Pourquoi le refroidissement du Cénozoïque ?", a: "Altération des chaînes tertiaires et courant autour de l'Antarctique.", src: "Cours, diapo 70 · BO" },
+    { id: "CLI1-c13", t: "Schéma", fig: "CLI1-f01", q: "Légende le fractionnement isotopique en période froide.", a: "Évaporation, océan enrichi, vapeur appauvrie, pluies, glace δ¹⁸O faible.", src: "D'après vos diapos 40 et 42" },
+    { id: "CLI1-c14", t: "Schéma", fig: "CLI1-f02", q: "Complète les rétroactions de l'entrée en glaciation.", a: "Obliquité, étés frais, glace, albédo, refroidissement, CO₂ soluble, effet de serre.", src: "D'après vos diapos 59 à 61" }
+  ]
+});
+
 
 /* ---------- Stockage local (sans compte) ---------- */
 const KEY="svt_rev_v1";
@@ -1497,9 +2228,18 @@ function go(v){view=v;if(location.hash)history.replaceState(null,"",location.pat
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $("#relBtn").onclick=()=>{location.hash="#relecture";};
 window.addEventListener("hashchange",render);
+/* Parties du programme : chaque chapitre peut déclarer sa partie (par défaut : Génétique et évolution) */
+function partOf(c){return c.partie||"Génétique et évolution";}
+function chapLabel(c){return (c.partieCourt||"Génétique")+" · "+c.court;}
 function chapChecks(name,prefix){
-  return CHAPITRES.map((c,i)=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(c.id)}" checked><span>${esc(c.court)} <span class="muted">(${prefix(c)})</span></span></label>`).join("");
+  const parts=[...new Set(CHAPITRES.map(partOf))];
+  return parts.map(p=>`<div class="part"><div class="parth"><b>${esc(p)}</b><button type="button" class="lnk" data-part="${esc(p)}" data-name="${name}">Tout cocher ou décocher</button></div>`+
+    CHAPITRES.filter(c=>partOf(c)===p).map(c=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(c.id)}" data-part="${esc(p)}" checked><span>${esc(c.court)} <span class="muted">(${prefix(c)})</span></span></label>`).join("")+`</div>`).join("");
 }
+app.addEventListener("click",e=>{const b=e.target.closest(".lnk[data-part]");if(!b)return;
+  const boxes=[...app.querySelectorAll(`input[name="${b.dataset.name}"]`)].filter(x=>x.dataset.part===b.dataset.part);
+  const all=boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=!all);
+  const f=b.closest("form");if(f)f.dispatchEvent(new Event("change",{bubbles:true}));});
 function checked(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);}
 function radio(name){const r=document.querySelector(`input[name="${name}"]:checked`);return r?r.value:null;}
 
@@ -1523,7 +2263,7 @@ function renderHome(){
   </div>
   ${(()=>{const n=CHAPITRES.flatMap(c=>c.cartes).filter(k=>isDue(k.id)).length;return `<div class="card"><b>${n}</b> flashcard(s) à réviser aujourd'hui.</div>`;})()}
   ${last.length?`<div class="card"><h3 style="margin-top:0">Tes derniers QCM</h3>${last.map(h=>`<div class="muted">${esc(h.date)} · ${esc(compLabel(h.niv))} · <b>${h.score}/${h.total}</b></div>`).join("")}</div>`:""}
-  <div class="card muted">Contenu actuellement disponible : ${CHAPITRES.map(c=>esc(c.court)+" ("+c.qcm.length+" questions, "+c.cartes.length+" cartes, "+(c.schemas||[]).length+" schémas)").join(" · ")}</div>`;
+  <div class="card muted">Contenu actuellement disponible :${[...new Set(CHAPITRES.map(partOf))].map(p=>`<br><b>${esc(p)}</b> : `+CHAPITRES.filter(c=>partOf(c)===p).map(c=>esc(c.court)+" ("+c.qcm.length+" questions, "+c.cartes.length+" cartes, "+(c.schemas||[]).length+" schémas)").join(" · ")).join("")}</div>`;
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 }
 
@@ -1554,7 +2294,7 @@ function renderQcmSetup(){
     <button class="btn" type="submit">Générer mon QCM</button>
   </form>`;
   const f=$("#f");
-  function pool(){const ch=checked("chap"),n=+radio("niv");return CHAPITRES.filter(c=>ch.includes(c.id)).flatMap(c=>c.qcm.map(q=>({...q,chap:c.court}))).filter(q=>!n||q.n===n);}
+  function pool(){const ch=checked("chap"),n=+radio("niv");return CHAPITRES.filter(c=>ch.includes(c.id)).flatMap(c=>c.qcm.map(q=>({...q,chap:chapLabel(c)}))).filter(q=>!n||q.n===n);}
   function upd(){const p=pool();$("#avail").textContent=p.length?`${p.length} question(s) disponible(s) avec ces réglages.`:"Aucune question avec ces réglages.";f.querySelector("button[type=submit]").disabled=!p.length;}
   f.addEventListener("change",upd);upd();
   f.onsubmit=e=>{e.preventDefault();startQcm(pool(),+radio("nb"),radio("cor"),+radio("niv"));};
@@ -1659,7 +2399,7 @@ function renderCardsSetup(){
   </form>
   <button class="btn sec" id="reset">Réinitialiser ma progression</button>`;
   const f=$("#f");
-  function pool(){const ch=checked("chap"),m=radio("mode");return CHAPITRES.filter(c=>ch.includes(c.id)).flatMap(c=>c.cartes.map(k=>({...k,chap:c.court}))).filter(k=>m==="all"||isDue(k.id));}
+  function pool(){const ch=checked("chap"),m=radio("mode");return CHAPITRES.filter(c=>ch.includes(c.id)).flatMap(c=>c.cartes.map(k=>({...k,chap:chapLabel(c)}))).filter(k=>m==="all"||isDue(k.id));}
   function upd(){const p=pool();const ch=CHAPITRES.filter(c=>checked("chap").includes(c.id)).flatMap(c=>c.cartes);
     $("#avail").textContent=p.length?`${p.length} carte(s) à réviser.`:(ch.length?`Bravo, rien à réviser aujourd'hui ! Prochaines cartes ${nextDueText(ch)}. Tu peux aussi choisir « Toutes les cartes ».`:"Choisis au moins un chapitre.");
     f.querySelector("button[type=submit]").disabled=!p.length;}
@@ -1734,7 +2474,7 @@ function finishCards(){
 
 /* ---------- Schémas à dessiner ---------- */
 function renderSchemas(){
-  const list=CHAPITRES.flatMap(c=>(c.schemas||[]).map(s=>({...s,chap:c.court})));
+  const list=CHAPITRES.flatMap(c=>(c.schemas||[]).map(s=>({...s,chap:chapLabel(c)})));
   app.innerHTML=`<h2>Schémas</h2>
   <div class="card muted">Prends une feuille. Lis la consigne, fais ton schéma <b>sans regarder ton cours</b>, puis compare-le au modèle avec la grille.</div>
   ${list.length?list.map(s=>{const st=P.sch[s.id];return `<div class="card">
